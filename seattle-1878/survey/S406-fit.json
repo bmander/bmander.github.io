@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "id": "S406",
+  "base": [
+    10.58,
+    7.38,
+    6.17,
+    2.24
+  ],
+  "params": [
+    0,
+    0,
+    0,
+    0,
+    10.58,
+    7.38,
+    6.396091052171945,
+    1.97786361146973
+  ],
+  "locked": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+  ],
+  "checks": [
+    "AQ"
+  ],
+  "normalize": true,
+  "obs": {
+    "AP": {
+      "East peak": [
+        1061.386,
+        568.097,
+        true
+      ],
+      "West peak": [
+        2057.426,
+        617.583,
+        true
+      ],
+      "Eave NE": [
+        1259.406,
+        805.629,
+        true
+      ],
+      "Eave NW": [
+        2299.01,
+        821.464,
+        true
+      ],
+      "Eave SE": [
+        881.188,
+        841.259,
+        true
+      ],
+      "Sill NW": [
+        2273.267,
+        1460.821,
+        true
+      ],
+      "Sill NE": [
+        1275.248,
+        1506.348,
+        true
+      ],
+      "Gallery NE": [
+        1382.178,
+        1114.42,
+        true
+      ],
+      "Gallery NW": [
+        2532.673,
+        1118.379,
+        true
+      ],
+      "Deck NE": [
+        1378.218,
+        1551.875,
+        true
+      ],
+      "Deck NW": [
+        2530.693,
+        1506.348,
+        true
+      ],
+      "Ell eave": [
+        580.198,
+        874.909,
+        true
+      ],
+      "Upper 1": [
+        2182,
+        952,
+        true
+      ],
+      "Upper 2": [
+        1982,
+        952,
+        true
+      ],
+      "Lower 2": [
+        1984,
+        1288,
+        true
+      ],
+      "Upper 4": [
+        1582,
+        952,
+        true
+      ],
+      "Lower 4": [
+        1590,
+        1288,
+        true
+      ],
+      "Upper 5": [
+        1382,
+        952,
+        true
+      ],
+      "Lower 5": [
+        1384,
+        1288,
+        true
+      ],
+      "West chimney": [
+        2005,
+        520,
+        true
+      ],
+      "East chimney": [
+        1109,
+        471,
+        true
+      ]
+    },
+    "AQ": {
+      "West peak": [
+        417.6,
+        613.28,
+        true
+      ],
+      "Eave NW": [
+        345,
+        651,
+        true
+      ],
+      "West attic": [
+        416,
+        637,
+        true
+      ],
+      "Gallery NW": [
+        313,
+        697,
+        true
+      ],
+      "Deck NW": [
+        313,
+        753,
+        true
+      ],
+      "Deck SW": [
+        477,
+        751,
+        true
+      ],
+      "West 1": [
+        381,
+        672,
+        true
+      ],
+      "West 2": [
+        415,
+        670,
+        true
+      ]
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "id": "S005",
+  "base": [
+    5.14,
+    6.82,
+    4.3,
+    2.3
+  ],
+  "params": [
+    0,
+    0,
+    0,
+    0.5563965582074244,
+    5.176267293572825,
+    6.744491225492214,
+    4.301755750449756,
+    2.3762042969324355
+  ],
+  "locked": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "checks": [
+    "F"
+  ],
+  "normalize": true,
+  "obs": {
+    "F": {
+      "West peak": [
+        677,
+        309,
+        true
+      ],
+      "Wing N": [
+        660,
+        324,
+        true
+      ],
+      "Wing S": [
+        692,
+        319,
+        true
+      ],
+      "Loft": [
+        677,
+        318,
+        true
+      ],
+      "Porch W": [
+        695,
+        319,
+        true
+      ],
+      "Porch E": [
+        719,
+        319,
+        true
+      ],
+      "West 1": [
+        668,
+        332,
+        true
+      ],
+      "West 2": [
+        674,
+        332,
+        true
+      ],
+      "West 3": [
+        681,
+        332,
+        true
+      ],
+      "West 4": [
+        687,
+        332,
+        true
+      ],
+      "South peak": [
+        727,
+        303,
+        true
+      ],
+      "SW upper": [
+        722,
+        319,
+        true
+      ],
+      "SE upper": [
+        730,
+        319,
+        true
+      ],
+      "SW lower": [
+        722,
+        333,
+        true
+      ],
+      "SE lower": [
+        730,
+        333,
+        true
+      ],
+      "Chimney cap": [
+        708.043,
+        300.46,
+        true
+      ]
+    },
+    "AB": {
+      "North peak": [
+        1117,
+        579,
+        true
+      ],
+      "NE eave": [
+        1077,
+        620,
+        true
+      ],
+      "NW eave": [
+        1154,
+        611,
+        true
+      ],
+      "SE eave": [
+        1011,
+        608,
+        true
+      ],
+      "NE upper": [
+        1098,
+        620,
+        true
+      ],
+      "NW upper": [
+        1127,
+        618,
+        true
+      ],
+      "NE lower": [
+        1098,
+        659,
+        true
+      ],
+      "NW lower": [
+        1127,
+        657,
+        true
+      ],
+      "Chimney cap": [
+        1082.882,
+        552.701,
+        true
+      ]
+    }
+  }
+}

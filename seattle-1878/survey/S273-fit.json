@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "id": "S273",
+  "base": [
+    8.1,
+    17.5,
+    3.4252516543492675,
+    3.15
+  ],
+  "params": [
+    0,
+    0,
+    0,
+    -0.23897291563339645,
+    8.281994988335866,
+    17.48859178295326,
+    3.2901103159462237,
+    3.1585476959270773
+  ],
+  "locked": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "checks": [
+    "H",
+    "AY"
+  ],
+  "normalize": true,
+  "obs": {
+    "G": {
+      "North peak": [
+        124,
+        339.6,
+        true
+      ],
+      "South ridge end": [
+        170,
+        337.5,
+        true
+      ],
+      "South eave": [
+        143.7,
+        350,
+        true
+      ],
+      "North inner eave": [
+        128,
+        351.5,
+        true
+      ],
+      "South peak": [
+        139.677,
+        337.931,
+        true
+      ]
+    },
+    "AC": {
+      "North peak": [
+        871,
+        385,
+        true
+      ],
+      "South eave": [
+        885,
+        389.5,
+        true
+      ],
+      "South peak": [
+        882.178,
+        383.23,
+        true
+      ]
+    },
+    "AY": {
+      "North peak": [
+        120,
+        217.1,
+        true
+      ],
+      "South eave": [
+        130,
+        221.2,
+        true
+      ],
+      "South peak": [
+        127.964,
+        216.889,
+        true
+      ]
+    },
+    "H": {
+      "North peak": [
+        1395,
+        689.5,
+        true
+      ],
+      "South peak": [
+        1410.565,
+        686.453,
+        true
+      ]
+    }
+  }
+}

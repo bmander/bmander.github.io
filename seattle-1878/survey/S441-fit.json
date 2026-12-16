@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "id": "S441",
+  "base": [
+    11.82,
+    11.870000000000001,
+    8.65,
+    1.67
+  ],
+  "params": [
+    0,
+    0,
+    0,
+    -0.23565070622311535,
+    11.665603598430252,
+    11.754876266939082,
+    8.635691291657169,
+    1.6973271754320185
+  ],
+  "locked": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "checks": [
+    "AL"
+  ],
+  "normalize": true,
+  "obs": {
+    "F": {
+      "West hip": [
+        551,
+        314,
+        true
+      ],
+      "South hip": [
+        581,
+        313,
+        true
+      ],
+      "West corner": [
+        524,
+        325,
+        true
+      ],
+      "Porch corner": [
+        560,
+        323,
+        true
+      ],
+      "Return corner": [
+        593,
+        323,
+        true
+      ],
+      "East corner": [
+        615,
+        324,
+        true
+      ],
+      "West north sash": [
+        535,
+        336,
+        true
+      ],
+      "West south sash": [
+        553,
+        336,
+        true
+      ],
+      "Return sash": [
+        585,
+        335,
+        true
+      ],
+      "Madison sash": [
+        604,
+        336,
+        true
+      ],
+      "North bay": [
+        534,
+        350,
+        true
+      ],
+      "South bay": [
+        552,
+        349,
+        true
+      ],
+      "Madison bay": [
+        604,
+        349,
+        true
+      ],
+      "West sill": [
+        524,
+        375,
+        true
+      ],
+      "Porch sill": [
+        560,
+        374,
+        true
+      ],
+      "Return sill": [
+        593,
+        373,
+        true
+      ]
+    },
+    "AL": {
+      "West corner": [
+        130,
+        453,
+        true
+      ],
+      "Porch corner": [
+        150,
+        453,
+        true
+      ],
+      "Return corner": [
+        170,
+        453,
+        true
+      ],
+      "East corner": [
+        190,
+        454,
+        true
+      ],
+      "West sill": [
+        130,
+        486,
+        true
+      ],
+      "Porch sill": [
+        150,
+        485,
+        true
+      ],
+      "Return sill": [
+        170,
+        485,
+        true
+      ],
+      "West hip": [
+        152,
+        446,
+        true
+      ]
+    }
+  }
+}

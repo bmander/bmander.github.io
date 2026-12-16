@@ -1,0 +1,2301 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seattle, 1878 · Denny Hill to Yesler’s Mill</title><link rel="icon" href="data:,"><style>/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url(images/marker-icon.png);
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+@font-face {
+  font-family: display;
+  src: url(serif.woff2);
+}
+@font-face {
+  font-family: ui;
+  src: url(sans.woff2);
+}
+:root {
+  color-scheme: dark;
+  --gold: #ffd697;
+  --border: #fff3dc35;
+  --pan: #101720dd;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #fff7e9;
+  background: #121924;
+  font:
+    14px ui,
+    system-ui;
+  overflow: hidden;
+  user-select: none;
+}
+main,
+#world,
+#fade,
+.hud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#world {
+  touch-action: none;
+  cursor: grab;
+  background: url(university.jpg) center/cover;
+}
+#world:active {
+  cursor: grabbing;
+}
+#fade,
+.hud {
+  pointer-events: none;
+}
+#fade {
+  background:
+    linear-gradient(#060d1c86, transparent 23%, transparent 77%, #03091474),
+    radial-gradient(ellipse at left top, #0a122274, transparent 45%);
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input,
+a,
+dialog,
+footer,
+#stick,
+nav {
+  pointer-events: auto;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  min-height: 44px;
+  min-width: 44px;
+  background: var(--pan);
+  transition: background 0.15s;
+}
+button:hover {
+  background: #36404c;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+}
+button:disabled {
+  opacity: 0.5;
+}
+.hud svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+header,
+nav {
+  position: absolute;
+  top: max(30px, env(safe-area-inset-top));
+}
+header {
+  left: 3.3%;
+  text-shadow: 0 2px 11px #09112288;
+}
+nav {
+  right: 3.3%;
+  display: flex;
+  gap: 9px;
+}
+#map {
+  padding: 0 19px;
+  font-size: 13px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 12px ui;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eyebrow svg {
+  width: 26px;
+  height: 21px;
+}
+h1,
+h2 {
+  font:
+    normal clamp(32px, 3.55vw, 55px) / 1.1 display,
+    Georgia;
+  letter-spacing: -0.035em;
+  margin: 8px 0;
+}
+footer {
+  position: absolute;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(710px, 93%);
+}
+#walkZoom {
+  padding: 0 12px;
+  min-height: 32px;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#note {
+  text-align: center;
+  font-size: 12px;
+  color: #f7f5ee;
+  text-shadow: 0 1px 4px #000;
+  margin-bottom: 15px;
+  pointer-events: none;
+}
+#bar {
+  background: var(--pan);
+  border: 1px solid var(--border);
+  box-shadow: 0 5px 26px #0003;
+  backdrop-filter: blur(16px);
+  border-radius: 21px;
+  display: flex;
+  align-items: center;
+  padding: 13px;
+  gap: 12px;
+}
+#go {
+  background: var(--gold);
+  color: #231d19;
+  padding: 0 19px;
+  min-width: 142px;
+}
+#go:hover {
+  background: #ffeac9;
+}
+#go svg {
+  width: 16px;
+}
+#speed,
+#reset {
+  background: transparent;
+  border: 0;
+}
+#speed:hover,
+#reset:hover {
+  background: #ffffff16;
+}
+#track {
+  flex: 1;
+  padding: 0 8px;
+  position: relative;
+}
+#caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 4px;
+}
+em {
+  font: 11px ui;
+  color: #bbc1c9;
+}
+#rail {
+  position: relative;
+  margin: 16px 0 5px;
+  background: #e5dfda50;
+  height: 3px;
+}
+#fill {
+  height: 100%;
+  background: var(--gold);
+}
+#seek {
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+  touch-action: none;
+  position: absolute;
+  left: -7px;
+  width: calc(100% + 14px);
+  height: 30px;
+  margin: 0;
+  top: -14px;
+}
+#seek::-webkit-slider-thumb {
+  appearance: none;
+  border-radius: 50%;
+  background: var(--gold);
+  width: 13px;
+  height: 13px;
+  box-shadow: 0 0 0 3px #ffc7752b;
+}
+#seek::-moz-range-thumb {
+  border-radius: 50%;
+  background: var(--gold);
+  width: 13px;
+  height: 13px;
+}
+#dots i {
+  position: absolute;
+  top: -1.5px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 100%;
+  background: #eee6d9;
+}
+#loading,
+#show {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  background: #0c121cee;
+  border-radius: 34px;
+  text-align: center;
+}
+#loading {
+  top: 45%;
+}
+#show {
+  bottom: 12px;
+  opacity: 0.14;
+}
+#show:hover {
+  opacity: 1;
+}
+dialog {
+  background: #121c26;
+  color: #f7f1e5;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  width: min(600px, 95vw);
+  padding: 30px;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #060912a1;
+  backdrop-filter: blur(5px);
+}
+h2 {
+  font-size: 35px;
+  margin: 15px 0;
+}
+p {
+  color: #ced2d7;
+  line-height: 1.62;
+}
+h3 {
+  font: 24px display;
+  margin: 12px 0 0;
+}
+.small {
+  font-size: 12px;
+  color: #adb8be;
+}
+a {
+  color: var(--gold);
+}
+.close {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  font-size: 24px;
+}
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.opts button {
+  padding: 0 17px;
+}
+#atlas {
+  width: min(795px, 95vw);
+}
+#layout {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 22px;
+}
+#plan {
+  width: 100%;
+  border-radius: 9px;
+}
+#stops button {
+  border: 0;
+  background: transparent;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 13px;
+  min-height: 39px;
+  width: 100%;
+  padding: 0 9px;
+  border-radius: 6px;
+}
+#stops button:hover {
+  background: #ffffff16;
+}
+#stops b,
+#status {
+  color: var(--gold);
+  font-size: 12px;
+}
+#stops b {
+  min-width: 22px;
+}
+#stick {
+  display: none;
+  width: 106px;
+  height: 106px;
+  background: #11182844;
+  border: 1px solid #ffffff64;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 158px;
+  left: 5vw;
+  touch-action: none;
+}
+#stick i {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff8;
+  border: 1px solid white;
+}
+@media (pointer: coarse) {
+  #stick {
+    display: grid;
+    place-items: center;
+  }
+}
+@media (max-width: 710px) {
+  header,
+  nav {
+    top: max(17px, env(safe-area-inset-top));
+  }
+  nav {
+    gap: 5px;
+  }
+  header {
+    left: 5%;
+  }
+  #map span,
+  #expand {
+    display: none;
+  }
+  #map {
+    padding: 0;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    gap: 6px;
+  }
+  h1 {
+    font-size: clamp(25px, 6.9vw, 31px);
+    max-width: 67vw;
+  }
+  #bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 3px 12px;
+    padding: 12px 15px;
+  }
+  #track {
+    grid-column: 1/-1;
+    grid-row: 1;
+    padding: 0 4px;
+    margin-bottom: 8px;
+  }
+  #go {
+    font-size: 13px;
+  }
+  footer {
+    bottom: max(15px, env(safe-area-inset-bottom));
+  }
+  #note {
+    display: none;
+  }
+  dialog {
+    padding: 23px 17px;
+  }
+  h2 {
+    font-size: 28px;
+  }
+  #layout {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  #plan {
+    height: 38vh;
+    width: auto;
+    align-self: center;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  #stops {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #stops button {
+    gap: 3px;
+    padding: 3px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 520px) {
+  #stick {
+    bottom: 101px;
+    width: 85px;
+    height: 85px;
+  }
+  #note {
+    display: none;
+  }
+  footer {
+    bottom: 8px;
+  }
+  header,
+  nav {
+    top: 12px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  #bar {
+    padding: 6px 10px;
+  }
+}
+
+@media (min-width: 711px) and (max-height: 710px) {
+  #plan {
+    max-height: 66vh;
+    object-fit: contain;
+  }
+  #atlas {
+    padding: 20px;
+  }
+  #layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  #layout p {
+    margin: 6px 0;
+  }
+  #stops button {
+    min-height: 34px;
+  }
+}
+
+#live {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 0 16px;
+}
+#cache {
+  position: absolute;
+  right: 3.3%;
+  top: 88px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: stretch;
+  padding: 0 0 8px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+#tiles {
+  width: min(205px, 34vw);
+  height: auto;
+}
+@media (max-width: 710px) {
+  #cache {
+    top: 10vh;
+  }
+  #cache span {
+    font-size: 10px;
+  }
+}
+@media (max-height: 520px) {
+  #cache {
+    top: 73px;
+  }
+  #tiles {
+    width: 135px;
+  }
+}
+#photos {
+  padding: 0 19px;
+  font-size: 13px;
+}
+#layout label,
+#survey label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+#atlas input,
+#survey input {
+  accent-color: var(--gold);
+}
+#plan {
+  cursor: pointer;
+}
+.photo .hud,
+.photo #fade,
+.photo #show {
+  display: none;
+}
+.photo #world {
+  cursor: default;
+}
+#alignment {
+  position: absolute;
+  pointer-events: none;
+}
+#original,
+#pins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#pins i,
+#pins b {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: block;
+}
+#pins i {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #38ffdb;
+  border-radius: 100%;
+  box-shadow:
+    0 0 2px #111,
+    inset 0 0 2px #111;
+}
+#pins b:before {
+  content: "+";
+  color: #ffb553;
+  font: 700 22px monospace;
+  text-shadow: 0 1px 2px black;
+}
+#survey {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 325px;
+}
+#viewport {
+  pointer-events: none;
+}
+#survey aside {
+  padding: 24px;
+  background: #16212b;
+  overflow: auto;
+  user-select: text;
+}
+#survey .eyebrow {
+  justify-content: space-between;
+}
+#exit {
+  font-size: 23px;
+}
+#shots,
+#blender > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#shots {
+  margin: 22px 0;
+}
+#shots button {
+  flex: 1;
+  min-height: 39px;
+}
+#shots button[aria-pressed="true"] {
+  background: var(--gold);
+  color: #141b23;
+}
+#pn,
+#coords,
+#lens,
+#legend {
+  font-size: 12px;
+  color: #b9c2c5;
+}
+#survey h2 {
+  font-size: 29px;
+  margin: 7px 0 12px;
+}
+#blender {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+#blender button {
+  background: none;
+  padding: 0;
+  border: none;
+  color: var(--gold);
+  min-height: 36px;
+}
+#mix {
+  width: 100%;
+  margin: 5px 0 0;
+  cursor: ew-resize;
+}
+#legend {
+  margin: 4px 0 0 3px;
+}
+#legend strong {
+  color: #38ffdb;
+}
+#legend b {
+  color: #ffb553;
+}
+#station {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 13px;
+}
+#ratio {
+  font-size: 12px;
+}
+#atlas #status {
+  margin: 8px 0;
+}
+#atlas #stops button {
+  min-height: 34px;
+}
+@media (max-width: 860px) {
+  #photos span {
+    display: none;
+  }
+  #photos {
+    padding: 0;
+  }
+  #survey {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(40vh, 1fr) min(46dvh, 345px);
+  }
+  #survey aside {
+    padding: 13px 20px 24px;
+  }
+  #survey .eyebrow {
+    float: right;
+    font-size: 0;
+    gap: 0;
+  }
+  #shots {
+    margin: 0 58px 8px 0;
+  }
+  #survey h2 {
+    font-size: 23px;
+    margin: 3px 0;
+  }
+  #survey #picnote {
+    font-size: 13px;
+    margin: 8px 0;
+  }
+  #survey #legend {
+    float: right;
+    margin-top: -19px;
+    font-size: 10px;
+  }
+  #layout p {
+    font-size: 12px;
+  }
+}
+@media (max-width: 540px) {
+  header h1 {
+    max-width: 56vw;
+    font-size: clamp(23px, 6vw, 28px);
+  }
+}
+@media (max-height: 510px) and (min-width: 550px) {
+  #survey {
+    grid-template-columns: 1fr 270px;
+    grid-template-rows: 100%;
+  }
+  #survey aside {
+    padding: 10px;
+  }
+}
+#atlas {
+  width: min(1090px, 96vw);
+  padding: 24px;
+}
+#atlas h2 {
+  margin: 8px 0 16px;
+  font-size: 30px;
+}
+#layout {
+  grid-template-columns: minmax(0, 1fr) 308px;
+  gap: 22px;
+}
+#plan {
+  height: clamp(415px, calc(92dvh - 132px), 790px);
+  width: 100%;
+  max-height: none;
+  cursor: grab;
+  background: #283845;
+  isolation: isolate;
+  font-family: ui;
+}
+#plan svg {
+  stroke: none;
+}
+#plan .leaflet-control-attribution a {
+  color: #075377;
+}
+#plan .leaflet-control-zoom a {
+  color: #161c26;
+}
+#plan .locator {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 700 13px ui;
+  background: #912f1f;
+  color: white;
+  box-shadow: 0 1px 3px #14151696;
+  border: 1.5px solid #fff7df;
+}
+#plan .camera {
+  background: #094c73;
+  border-radius: 5px;
+  border-color: #d3f2ff;
+}
+#plan .locator:hover {
+  z-index: 9999 !important;
+  background: #091f2d;
+  outline: 3px solid var(--gold);
+}
+#layout .maptools,
+#layout .toggles {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.maptools select {
+  flex: 1;
+  padding: 9px;
+  border-radius: 8px;
+  background: #23313f;
+  font: 14px ui;
+}
+#refit {
+  padding: 0 12px;
+  min-height: 38px;
+}
+#layout .index p {
+  font-size: 13px;
+  margin: 9px 0;
+}
+#layout .index .small {
+  font-size: 12px;
+}
+#layout .toggles label {
+  font-size: 12px;
+  gap: 2px;
+  cursor: pointer;
+}
+#atlas #status {
+  font-size: 12px;
+}
+#atlas #stops button {
+  min-height: 30px;
+}
+#atlas #live {
+  font-size: 12px;
+  min-height: 34px;
+}
+#layout .index {
+  max-height: clamp(415px, calc(92dvh - 132px), 790px);
+  overflow: auto;
+}
+@media (max-width: 760px) {
+  #layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #atlas {
+    padding: 16px;
+  }
+  #atlas h2 {
+    font-size: 22px;
+    padding-right: 32px;
+    margin-bottom: 10px;
+  }
+  #plan {
+    height: 49dvh;
+    min-height: 270px;
+  }
+  #layout .index {
+    max-height: none;
+    overflow: visible;
+  }
+  #stops {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+#plan .camera.shiftLeft {
+  margin-left: -37px !important;
+}
+#plan .camera.shiftRight {
+  margin-left: 14px !important;
+}
+#plan .camera:before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  top: 9px;
+  height: 2px;
+  background: #094c73;
+}
+#plan .camera.shiftLeft:before {
+  left: 21px;
+}
+#plan .camera.shiftRight:before {
+  right: 21px;
+}
+#plan .camera:after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9px;
+  top: 7px;
+  background: #094c73;
+}
+#plan .camera.shiftLeft:after {
+  left: 33px;
+}
+#plan .camera.shiftRight:after {
+  right: 33px;
+}
+#plan .leaflet-control-attribution {
+  font-size: 10px;
+}
+#layout .index .small {
+  line-height: 1.45;
+}
+#atlas #stops button {
+  min-height: 28px;
+}
+#plan .leaflet-zoom-animated.leaflet-marker-icon {
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  #atlas #stops button {
+    min-height: 34px;
+  }
+  #plan .leaflet-control-attribution {
+    font-size: 9px;
+  }
+}
+#plan .camera.shiftBelow {
+  margin-top: 14px !important;
+}
+#plan .camera.shiftBelow:before {
+  height: 15px;
+  width: 2px;
+  left: 9px;
+  top: -15px;
+}
+#plan .camera.shiftBelow:after {
+  top: -18px;
+  left: 7px;
+}
+#viewport {
+  pointer-events: auto;
+  touch-action: none;
+}
+#viewport.panning {
+  cursor: grab;
+}
+#viewport.panning:active {
+  cursor: grabbing;
+}
+#alignment {
+  overflow: hidden;
+}
+#rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ffe0ac;
+  box-shadow: 0 0 3px #162333;
+}
+#rule:before {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  transform: translate(-48%, -50%);
+  border-radius: 20px;
+  background: #ffe0ac;
+  color: #20242d;
+  padding: 5px;
+}
+#pins .dim {
+  opacity: 0.25;
+}
+#pins .picked i {
+  width: 26px;
+  height: 26px;
+}
+#survey {
+  grid-template-columns: minmax(0, 1fr) 350px;
+}
+#survey aside {
+  padding: 18px 20px 20px;
+}
+#shots {
+  margin: 13px 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+#shots button {
+  min-height: 34px;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  font-size: 13px;
+}
+#survey h2 {
+  font-size: 25px;
+  margin: 5px 0 8px;
+}
+#scope,
+#connections {
+  display: flex;
+  gap: 6px;
+}
+#scope {
+  margin: 10px 0;
+}
+#scope button,
+#connections button {
+  min-height: 31px;
+  width: auto;
+  font-size: 12px;
+  padding: 0 12px;
+}
+#scope #wipe {
+  margin-right: auto;
+}
+#scope #one {
+  min-width: 57px;
+}
+#scope [aria-pressed="true"] {
+  background: var(--gold);
+  color: #171b23;
+}
+#feature {
+  max-width: 100%;
+  width: 100%;
+  color: #feefda;
+  background: #253544;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: 13px ui;
+  padding: 8px;
+}
+#metric {
+  font-size: 12px;
+  margin: 7px 0;
+  color: #d9e5e8;
+}
+#legend {
+  float: right;
+  margin-top: -19px;
+  font-size: 11px;
+}
+#survey .scaleNote {
+  font-size: 11px;
+  color: #b6c8ce;
+  margin: 9px 0;
+}
+#survey #picnote {
+  font-size: 13px;
+  margin: 10px 0;
+}
+#plan .camera:before,
+#plan .camera:after {
+  display: none;
+}
+#plan .camera span {
+  height: 1.7px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 50%;
+  background: #094c73;
+  pointer-events: none;
+}
+#plan .camera span:after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -2px;
+  background: #094c73;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+#plan .camera b {
+  background: inherit;
+  z-index: 1;
+  display: block;
+}
+@media (max-width: 860px) and (min-height: 511px), (max-width: 549px) {
+  #survey {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(38vh, 1fr) min(48dvh, 390px);
+  }
+  #survey aside {
+    padding: 10px 14px 24px;
+  }
+  #shots {
+    margin: 4px 44px 12px 0;
+  }
+  #shots button {
+    min-height: 31px;
+    font-size: 11px;
+  }
+  #survey h2 {
+    font-size: 21px;
+    margin: 3px 0;
+  }
+  #survey .eyebrow {
+    float: right;
+    margin-top: 0;
+  }
+  #scope button {
+    min-height: 28px;
+  }
+  #survey #exit {
+    width: 36px;
+    min-height: 36px;
+  }
+}
+@media (min-width: 550px) and (max-height: 510px) {
+  #survey {
+    grid-template-columns: 1fr 310px;
+  }
+  #shots {
+    margin-right: 41px;
+  }
+  #survey aside {
+    padding: 9px;
+  }
+}
+
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 8px 0 10px;
+}
+#atlas .places button {
+  background: #dce9e5;
+  color: #164b45;
+  border: 1px solid #a4bdb7;
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 5px 7px;
+  height: auto;
+}
+#atlas .places button:hover {
+  background: #bfded4;
+}
+
+#atlas .places button[data-place="cherry"],
+#atlas .places button[data-place="downhill"] {
+  background: #164f49;
+  color: #effef9;
+  border-color: #518477;
+}
+#atlas .places button[data-place^="ch"]:hover,
+#atlas .places button[data-place="downhill"]:hover {
+  background: #246f63;
+}
+@media (max-width: 380px) {
+  #shots {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+#atlas .places button:is([data-place="denny"], [data-place="summit"]) {
+  background: #66337c;
+  color: #fff;
+}
+#atlas .places button:is([data-place="denny"], [data-place="summit"]):hover {
+  background: #80419b;
+}
+
+#connections {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+#browse{width:100%;margin-top:10px;padding:9px;color:var(--gold);border:1px solid #ffd69760;border-radius:7px}
+#ledger{font:13px ui;padding-right:5px}
+#ledger button{color:inherit;min-height:30px;padding:4px 6px}
+#siteFilters{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#siteFilters input,#siteFilters select{font:13px ui;background:#23313f;border:1px solid #ffffff35;color:#fff;border-radius:6px;padding:8px;min-width:0;width:100%}
+#findSite{grid-column:span 2}
+#siteKey,#results,#ledger .sources{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:9px}
+#siteKey button,#ledger #entries button{display:flex;align-items:center;text-align:left;gap:8px;background:transparent;border:0}
+#ledger #siteKey button{padding:2px;min-height:22px;font-size:12px}
+#ledger i{width:10px;height:10px;flex-shrink:0;display:inline-block}
+#ledger .control{background:#44c8b7}
+#ledger .estimate{background:#b7a3ff}
+#ledger .review{border:2px solid #ff8d68;border-radius:50%}
+#entries small,#results a{margin-left:auto}
+#entries{margin-top:6px}
+#ledger #entries button{width:100%;border-top:1px solid #ffffff20;border-radius:0;padding:10px 4px;font-size:13px}
+#ledger #entries button:hover,#ledger #entries .current,#ledger #siteKey button:hover{background:#ffffff17}
+#entries small,#record small{opacity:.74;font:11px ui}
+#record:not(:empty){border-left:2px solid var(--gold);padding:11px 12px;background:#ffffff0a;margin-top:12px}
+#record h3{font:23px/1.13 display;margin:6px 0}
+#record .extent{color:var(--gold);font-size:12px}
+#record a{display:inline-block;margin-top:8px}
+#record .walkSite{display:block;margin-top:12px;background:#283d46;border:1px solid #789399;border-radius:6px;width:100%}
+#record .walkSite:hover{background:#3a535d}
+#ledger .sources button{background:#355064;min-width:31px;border-radius:5px}
+#ledger .sources button:hover{background:#416c7d}
+#ledger .evidence{overflow-wrap:anywhere}
+#plan .leaflet-tooltip{color:#182833;font:13px ui}
+
+#photos[aria-pressed=true] {
+  color:#ffde9e; border-color:#f4c98599; background:#1b2029e8;
+}
+#photos[aria-pressed=true]:hover {background:#353733}
+#exit svg {
+  width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round
+}
+#pn {font:11px ui,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:1.6px}
+.inFlight .hud,.inFlight #alignment,.inFlight #survey,.inFlight #show,.inFlight #fade {visibility:hidden}
+.inFlight #world {pointer-events:none}
+.photo #alignment {
+  box-shadow:0 0 0 1px #f6e8cc9e,0 0 0 120vmax #080f1ac4;
+}
+.photo:not(.inFlight) #alignment {animation:expose .28s ease-out}
+@keyframes expose {from{opacity:0}to{opacity:1}}
+#survey {
+  --inset:0px;--top:91px;--bottom:99px;
+  display:block;position:absolute;inset:0;background:transparent;
+}
+.inspecting #survey {--inset:340px}
+#viewport {
+  position:absolute;inset:var(--top) calc(3% + var(--inset)) var(--bottom) 3%;
+}
+.photoBar {
+  position:absolute;left:3%;right:calc(3% + var(--inset));top:0;
+  height:var(--top);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+}
+.photoTitle {min-width:0;text-align:center;text-shadow:0 1px 5px #0008}
+#survey .photoTitle h2 {
+  font:normal clamp(20px,2.4vw,34px)/1.1 display,Georgia;
+  margin:4px 0 0;letter-spacing:-.02em;
+}
+#survey #exit,#inspect {font:14px ui,sans-serif;justify-self:start;padding:0 16px;min-height:42px}
+#inspect {justify-self:end}
+#inspect[aria-expanded=true] {color:var(--gold);border-color:var(--gold)}
+#survey #blender {
+  position:absolute;bottom:calc((var(--bottom) - 56px)/2);
+  left:calc(50% - var(--inset)/2);transform:translateX(-50%);
+  width:min(525px,calc(94% - var(--inset)));height:56px;
+  display:flex;align-items:center;gap:13px;padding:0 18px;
+  border:1px solid #f3e4c44d;border-radius:32px;background:#101b26f5;
+  box-shadow:0 5px 20px #080f193d;
+}
+#survey #blender button {font:14px ui,sans-serif;color:#fff4db}
+#survey #blender button:hover {color:var(--gold)}
+#ratio {min-width:43px;text-align:right;color:var(--gold);font:15px ui,sans-serif}
+#mix {flex:1;min-width:0;height:38px;margin:0;appearance:none;background:transparent}
+#mix::-webkit-slider-runnable-track {height:4px;background:linear-gradient(to right,var(--gold) var(--blend),#63747f var(--blend));border-radius:3px}
+#mix::-webkit-slider-thumb {appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);margin-top:-7px;box-shadow:0 0 0 4px #ffda9020}
+#mix::-moz-range-track {height:4px;background:#63747f}
+#mix::-moz-range-progress {height:4px;background:var(--gold)}
+#mix::-moz-range-thumb {width:17px;height:17px;border:none;border-radius:50%;background:var(--gold)}
+#survey #detailPanel {
+  position:absolute;top:0;right:0;bottom:0;width:340px;max-width:100%;
+  background:#14212bf7;border-left:1px solid var(--border);padding:15px 18px;
+}
+#detailPanel h3 {font:21px display,Georgia;margin-bottom:8px}
+#survey #closeDetails {min-height:34px;min-width:34px;font-size:23px}
+#survey #shots {display:grid;grid-template-columns:repeat(8,1fr);margin:8px 0}
+#survey #shots button {min-height:32px}
+#survey #connections {flex-wrap:wrap}
+#survey #picnote,#survey #legend {display:block}
+@media(max-width:900px) {
+  .inspecting #survey {--inset:0px}
+  #survey #detailPanel {box-shadow:-16px 0 40px #0006}
+  #survey {--top:105px;--bottom:82px}
+  #survey #exit,#survey #inspect {font-size:12px;gap:4px;padding:0 10px;min-height:38px}
+  .photoBar {grid-template-columns:auto 1fr auto;gap:6px}
+  #pn {font-size:10px;letter-spacing:.7px}
+  #survey .photoTitle h2 {font-size:19px}
+  #survey #blender {padding:0 13px;gap:8px}
+}
+@media(max-height:540px) {
+  #survey {--top:64px;--bottom:66px}
+  #survey .photoTitle h2 {font-size:18px}
+  #survey #blender {height:46px;bottom:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .photo:not(.inFlight) #alignment {animation:none}
+}
+#survey #detailPanel .eyebrow {float:none; font-size:11px}
+#survey #exit {width:auto}
+@media(max-width:540px) {
+  #survey #detailPanel {width:min(326px,100%)}
+  #survey .photoBar {top:0}
+  #survey .photoTitle h2 {font-size:clamp(16px,4.6vw,19px)}
+}
+
+#layout label.maptools { margin: 10px 0; font-size: 13px; color: #d5e1eb }
+#millPhase { min-width: 136px; color: #f6e3c0 }
+
+#groveSpan {
+  position: absolute;
+  height: 10px;
+  color: #8a4e15;
+  border: 2px solid currentColor;
+  border-bottom: none;
+  filter: drop-shadow(0 1px 1px #fffc);
+  pointer-events: none;
+}
+#groveSpan span {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  background: #222d34ed;
+  color: #fff0ce;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: clamp(10px, 1.1vw, 13px);
+}
+@media(max-width:620px) {
+  #groveSpan span {left: 0; transform:none;}
+}
+
+#stackGuide span, #roofGuide span {
+  position:absolute;
+  transform:translate(-50%,calc(-100% - 32px));
+  padding:5px 9px;
+  background:#16232dee;
+  border-radius:4px;
+  color:#ffedbe;
+  font-size:clamp(10px,1vw,13px);
+  white-space:nowrap;
+  pointer-events:none;
+}
+#stackGuide span::after, #roofGuide span::after {
+  content:"";position:absolute;
+  top:100%;left:50%;
+  height:26px;width:2px;
+  background:#864d12;
+  box-shadow:0 0 2px #fff;
+}
+@media(max-width:650px) {
+  #roofGuide span:first-child {transform:translate(-50%,calc(-100% - 60px))}
+  #roofGuide span:first-child::after {height:54px}
+}
+.photoTools{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+#fitPhoto,#activeFits a{color:var(--gold);font:13px ui,sans-serif;text-decoration:none}
+#activeFits{position:absolute;top:100px;left:3%;z-index:4;display:grid;gap:3px}
+#activeFits a{background:var(--pan);padding:7px 12px;border-radius:6px}
+main.photo #activeFits{display:none}
+@media(max-width:620px){.photoTools{flex-direction:column-reverse;gap:0}#fitPhoto{font-size:11px}}
+
+/* Building evidence stays with the paused walk while a photo is open. */
+.photo #building, .photo #buildingPins, .inFlight #building, .inFlight #buildingPins,
+.hasBuilding #activeFits, .hasBuilding #note { display: none }
+#building {
+  position: absolute;
+  z-index: 6;
+  top: max(92px, calc(64px + env(safe-area-inset-top)));
+  right: 3.3%;
+  width: min(390px, 42vw);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 186px);
+  background: #101922f5;
+  border-radius: 15px;
+  border: 1px solid #ffefcf40;
+  box-shadow: 0 10px 44px #050b1245;
+  overflow: hidden;
+  font: 13px/1.4 ui, sans-serif;
+}
+#building.onLeft { left: 3.3%; right: auto }
+.buildingTitle { padding: 17px 18px 13px; border-bottom: 1px solid var(--border) }
+.buildingTitle small, #building h3 {
+  font: 10px ui,sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.buildingTitle small { color: var(--gold) }
+.buildingTitle h2 { font-size: 26px; margin: 5px 0 0 }
+.buildingTitle .dismiss {
+  float: right;
+  min-width: 34px;
+  min-height: 34px;
+  margin: -3px -5px 0 8px;
+  font-size: 21px;
+}
+.buildingBody { padding: 0 14px 12px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin }
+#building h3 { margin: 16px 4px 9px; color: #b0c4cf }
+.pointList, .cameraList { display: grid; gap: 4px }
+.pointList.many { max-height: 135px; overflow-y: auto; scrollbar-width: thin }
+#building .pointChoice, #building .cameraRow {
+  display: grid;
+  justify-content: stretch;
+  text-align: left;
+  min-height: 40px;
+  border-radius: 8px;
+  padding: 6px 9px;
+  gap: 9px;
+  grid-template-columns: auto 1fr auto;
+  background: #e1eff909;
+  border: 1px solid transparent;
+}
+#building .pointChoice[aria-pressed=true] { background: #ffd69717; border-color: #ffd6978c }
+.pointChoice b, .cameraRow strong { font-weight: normal; color: var(--gold) }
+.pointChoice small { color: #cad4dc; font-size: 11px }
+#building .cameraRow { grid-template-columns: 50px 21px 1fr; padding: 4px 8px 4px 4px; gap: 7px; font-size: 12px }
+#building .cameraRow:hover, #building .pointChoice:hover { background: #ffffff1d }
+.cameraRow img { width: 50px; height: 34px; object-fit: cover; border-radius: 4px; background: #121a22 }
+.cameraRow strong { text-align: center; font-size: 13px }
+.otherViews button { display: inline-flex; min-height: 33px; margin: 0 4px 3px 0; border-radius: 6px }
+.buildingNotes { color: #bac8d0; margin: 14px 4px 2px; font-size: 12px; line-height: 1.55 }
+.noPoints { margin: 14px 4px 0 }
+.buildingFit { color: var(--gold); text-decoration: none; border-top: 1px solid var(--border); padding: 13px 18px }
+.buildingFit:hover { background: #ffffff12 }
+#buildingPins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2 }
+.buildingPin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 27px; min-height: 27px;
+  padding: 0;
+  border: none; background: none;
+}
+.buildingPin::before {
+  content: "";
+  width: 10px; height: 10px;
+  background: #182431b8;
+  border-radius: 50%;
+  border: 2px solid #eff4f7;
+  box-shadow: 0 0 0 1px #0b1725, 0 1px 6px #0b1725;
+}
+.buildingPin span {
+  position: absolute; left: 26px;
+  color: #19202b;
+  background: var(--gold);
+  padding: 3px 6px; border-radius: 4px;
+  font: 12px ui,sans-serif; pointer-events: none;
+  display: none;
+}
+.buildingPin.local:not(.selected) { display: none }
+.buildingPin.selected { z-index: 1 }
+.buildingPin.selected span, .buildingPin:hover span { display: block }
+.buildingPin.selected::before, .buildingPin:hover::before {
+  width: 14px; height: 14px;
+  border-color: var(--gold);
+  background: radial-gradient(circle, var(--gold) 2px, #18243177 3px);
+}
+#record .evidence { margin-bottom: 0; color: #ffd697 }
+#record .sources { margin-top: 6px }
+#record select { max-width: 100% }
+@media (max-width: 760px), (max-height: 550px) {
+  .hasBuilding footer, .hasBuilding #stick { display: none }
+  #building, #building.onLeft {
+    left: auto; right: 12px; top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-height: calc(100% - 90px); width: min(355px,48vw);
+  }
+  .buildingTitle { padding: 11px 15px 9px }
+  .buildingTitle h2 { font-size: 21px; margin-top: 2px }
+  .buildingFit { padding: 10px 15px }
+  #building h3 { margin: 11px 4px 7px }
+}
+@media (max-width: 610px) and (orientation: portrait) {
+  #building, #building.onLeft { width: auto; left: 10px; right: 10px; max-height: 51% }
+  #building .cameraRow { grid-template-columns: 19px 1fr; padding: 4px; font-size: 11px }
+  .cameraRow img { display: none }
+  .pointList.many { max-height: 85px }
+}
+
+/* Keep the view and measured pins visible alongside the reading panel. */
+.buildingTitle { border: 0; padding-bottom: 6px }
+.buildingTitle h2 { line-height: 1.12 }
+.buildingTabs { display:flex; flex:none; gap:20px; padding:0 18px; border-bottom:1px solid var(--border) }
+.buildingTabs button {
+  min-height:38px; background:transparent; border:0; border-radius:0; padding:0;
+  border-bottom:2px solid transparent; color:#bdc9d1; font-size:13px
+}
+.buildingTabs button[aria-pressed=true] { color:var(--gold); border-color:var(--gold) }
+.buildingTabs button:hover { color:white }
+.buildingBody { min-height:0; overflow-x:hidden; scrollbar-color:#58636d transparent }
+.researchBody { padding:15px 18px 20px; user-select:text; line-height:1.55; overflow-wrap:anywhere }
+#building .researchBody h3 { margin:20px 0 7px }
+.researchBody h4 { font:21px/1.18 display,serif; margin:0 0 8px; color:var(--gold) }
+.studySummary { font:16px/1.43 display,serif; color:#f6f0e7; margin:0 }
+.studyPhoto {
+  width:100%; position:relative; padding:0; overflow:hidden; margin-bottom:15px;
+  border-radius:8px; aspect-ratio:2.4; background:#222d36; display:block
+}
+.studyPhoto img { width:100%; height:100%; display:block; object-fit:cover }
+.studyPhoto::after {
+  position:absolute; content:""; inset:35% 0 0; background:linear-gradient(transparent,#0b1119e6)
+}
+.studyPhoto span,.studyPhoto b { position:absolute; bottom:9px; left:12px; z-index:1; color:#fff; font:12px ui }
+.studyPhoto b { right:12px; left:auto; color:var(--gold) }
+.studyPhoto:hover { border-color:var(--gold) }
+.studyLink { text-decoration:none; color:var(--gold) }
+.studyLink:hover { text-decoration:underline }
+.researchBody .studyLink { display:flex; justify-content:space-between; gap:8px; padding:9px 0; border-top:1px solid #ffffff21 }
+.researchBody .studyLink::after { content:"↗"; font:16px system-ui }
+.studyFacts { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; margin:10px 0 0; font-size:12px }
+.studyFacts dt { color:#b1c2cd }
+.studyFacts dd { text-align:right; margin:0 }
+.fieldNote { border-top:1px solid #ffffff21 }
+.fieldNote summary { cursor:pointer; padding:10px 0 }
+.fieldNote summary:hover,.fieldNote[open] summary,.fieldText a { color:var(--gold) }
+.fieldText { color:#e2e7eb; overflow-x:auto; font:15px/1.48 display,serif }
+.fieldText p { margin:0 0 11px }
+.fieldText ul,.fieldText ol { padding-left:20px }
+.fieldText table { display:block; overflow:auto; font:12px/1.5 ui,sans-serif; margin-bottom:13px; border-collapse:collapse; overflow-wrap:normal }
+.fieldText td,.fieldText th { min-width:86px; vertical-align:top; padding:6px; border:1px solid #ffffff2e }
+.fieldText th { text-align:left; color:var(--gold) }
+.fieldText code { font:12px monospace }
+.studyCamera { display:flex; gap:3px }
+.studyCamera button { flex:1; min-width:0 }
+.studyCamera small { display:block; color:#b5c6d2; margin-top:3px; font:11px ui }
+.studyCamera .studyLink { display:grid; place-items:center; width:34px; border-radius:6px; font:17px system-ui }
+.studyCamera .studyLink:hover { background:#ffffff14 }
+.buildingFit { flex:none }
+@media(max-width:760px),(max-height:550px) {
+  .buildingTabs { gap:14px; padding:0 14px }
+  .buildingTabs button { font-size:12px; min-height:32px }
+  .researchBody { padding:12px 14px 16px }
+  .buildingTitle { padding-bottom:4px }
+}
+@media(max-width:610px) and (orientation:portrait) {
+
+  .studyPhoto { max-height:110px }
+}
+@media(max-height:460px) {
+  #building,#building.onLeft { max-height:calc(100% - 24px); width:min(350px,54vw) }
+  .buildingTitle h2 { font-size:18px }
+  .buildingFit { padding:7px 14px }
+}
+
+.buildingTitle .readSize {
+  float:right; min-height:34px; min-width:34px; margin:-3px 0 0 8px;
+}
+.readSize::before {
+  content:""; display:block; width:12px; height:12px; border:1.5px solid currentColor;
+  border-radius:2px;
+}
+.reading .readSize::before { width:10px; height:0; border-width:0 0 2px }
+#building.reading,#building.reading.onLeft {
+  top:50%; bottom:auto; left:50%; right:auto; transform:translate(-50%,-50%);
+  width:min(670px,95vw); max-height:92%; box-shadow:0 0 0 100vmax #03081285;
+}
+.reading .researchBody { padding:16px clamp(14px,3vw,28px) 26px }
+.reading .studyPhoto { max-height:200px }
+.reading .fieldText,.reading .studySummary { font-size:17px }
+.reading .studyFacts,.reading .fieldNote summary,.reading .studyLink { font-size:14px }
+</style></head>
+<body>
+<main><canvas id="world" aria-label="Walk through Seattle in 1878"></canvas>
+<div id="activeFits"></div>
+<div id="buildingPins"></div>
+<aside id="building" aria-labelledby="buildingName" hidden></aside>
+<div id="fade"></div>
+<div class="hud">
+<header><div class="eyebrow"><svg viewBox="0 0 30 22" width="28" height="22"><path d="M1 21V1H29V21Z M1 16L9 7 18 17 M14 12L19 6 29 17"/><circle cx="14" cy="5" r="1"/></svg> Seattle <b>·</b> 1878</div>
+<h1>Territorial University</h1><button id="walkZoom" hidden title="Reset zoom (0)" aria-label="Reset walking zoom"></button></header>
+<nav>
+<button id="photos" title="Hide photograph funnels (P)" aria-pressed="true" aria-label="Show photograph funnels"><svg viewBox="0 0 24 24"><path d="M2 6H7L9 3H15L17 6H22V20H2Z"/><circle cx="12" cy="13" r="4.4"/></svg><span>Photo funnels</span></button>
+<button id="map" title="Route map (M)" aria-label="Route map"><svg viewBox="0 0 24 24"><path d="M2 5L9 2 16 5 22 2V19L16 22 9 19 2 22Z M9 2V19 M16 5V22"/></svg><span>Route map</span></button>
+<button id="about" title="Field notes and controls" aria-label="Field notes and controls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11V17 M12 7V8"/></svg></button>
+<button id="expand" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 3H3V9 M15 3H21V9 M3 15V21H9 M15 21H21V15"/></svg></button>
+</nav>
+<button id="cache" aria-label="Hide live tile map" hidden><canvas width="418" height="258" id="tiles"></canvas><span id="liveCount"></span></button>
+<div id="stick"><i></i></div>
+<footer>
+<div id="note">Click a building for research &nbsp; · &nbsp; Double-click ground to hop &nbsp; · &nbsp; WASD to move &nbsp; · &nbsp; Drag to look &nbsp; · &nbsp; Scroll to zoom</div>
+<div id="bar">
+<button id="go" disabled><svg viewBox="0 0 24 24"><path d="M7 4L19 12 7 20Z" fill="currentColor"/></svg><span>Start walk</span></button>
+<button id="speed" title="Cycle walking speed">1×</button>
+<div id="track"><div id="caption"><span>University</span><em id="remaining"></em><span>Yesler’s Mill</span></div>
+<div id="rail"><div id="fill"></div><div id="dots"></div><input id="seek" type="range" min="0" step=".1" value="0" aria-label="Position along walk"></div></div>
+<button id="reset" title="Back to university (R)" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5 17 M4 4V10H10"/></svg></button>
+</div></footer>
+</div>
+<div id="loading">Preparing the grounds…</div>
+<button id="show" hidden>Show controls</button>
+<div id="alignment" hidden><img id="original" hidden decoding="async" draggable="false"><div id="roofGuide" hidden><span>North gable</span><span>Long roof</span></div><div id="stackGuide" hidden><span>Projected chimney · estimate</span></div><div id="groveSpan" hidden><span>Plummer home · estimated</span></div><div id="pins" hidden></div><div id="rule" hidden></div></div>
+<section id="survey" hidden>
+<div id="viewport"></div>
+<div class="photoBar">
+<button id="exit" aria-label="Return to walk" title="Return to walk (Esc)"><svg viewBox="0 0 22 22"><path d="M19 11H3m7-7-7 7 7 7"/></svg>Walk</button>
+<div class="photoTitle"><small id="pn"></small><h2 id="pname"></h2></div>
+<div class="photoTools"><a id="fitPhoto" hidden>Fit building</a><button id="inspect" aria-expanded="false" aria-controls="detailPanel">Details</button></div>
+</div>
+<div id="blender">
+<button id="meshOnly">Model</button><input type="range" id="mix" min="0" max="100" value="70" aria-label="Photograph opacity"><button id="photoOnly">Photo</button>
+<output id="ratio" for="mix"></output>
+</div>
+<aside id="detailPanel" hidden>
+<div class="eyebrow">Camera details<button id="closeDetails" aria-label="Close camera details">×</button></div>
+<div id="scope"><button id="wipe" aria-pressed="false">Split view</button><button id="minus" aria-label="Zoom out">−</button><button id="one" title="Reset zoom">1×</button><button id="plus" aria-label="Zoom in">+</button></div>
+<select id="feature" aria-label="Inspect a landmark"></select>
+<div id="metric"></div><div id="connections"></div>
+<label><input type="checkbox" id="pinsOn"> <span id="matches"></span></label>
+<div id="legend"><strong>○</strong> Measured &nbsp; <b>+</b> Projected</div>
+<label id="occlusion" hidden><input id="cutaway" type="checkbox" checked> <span id="hideLabel">Hide foreground shops</span></label><p id="picnote"></p><a id="roofStudy" hidden href="survey/main-roofs.html" target="_blank" rel="noopener">Compare rooflines and Sanborn plans →</a><a id="beaconStudy" hidden href="survey/mill-study.html" target="_blank" rel="noopener">Check the Beacon Hill views →</a>
+<p class="scaleNote">Control errors use a 900 px image width. Zoom and drag to compare details.</p><div id="coords"></div><div id="lens"></div>
+<a id="station" target="_blank" rel="noopener">Open Viewfinder station</a>
+<h3>All photographs</h3><div id="shots"></div></aside></section>
+<dialog id="atlas">
+<button class="close" aria-label="Close">×</button>
+<div class="eyebrow">Seattle &nbsp; / &nbsp; 1878</div><h2 id="atlasTitle">Seattle on foot</h2>
+<div id="layout">
+<div id="plan" aria-label="Historical city map"></div>
+<div class="index">
+<div class="maptools"><select id="edition" aria-label="Sanborn map edition"><option value="1884">Sanborn 1884</option><option value="1888">Sanborn 1888</option><option value="1893">Sanborn 1893</option></select><button id="refit">Fit walk</button></div>
+<p id="resolution" hidden>Showing local tiles where the detail map is unavailable.</p>
+<label class="maptools">South Second at Mill
+<select id="millPhase" aria-label="South Second at Mill"><option value="early">Gables · P / AV</option><option value="later">Later shops</option></select></label>
+<button id="browse">Building register ↗</button>
+<section id="ledger" hidden>
+<div id="siteKey"></div>
+<p>Choose a site to inspect its evidence. Open circles mark research leads. Blank lots have no model yet.</p>
+<div id="siteFilters">
+<input id="findSite" type="search" placeholder="Find a building or control" aria-label="Find a building or control">
+<select id="district" aria-label="District"><option value="">All districts</option></select>
+<select id="stage" aria-label="Evidence"><option value="">All evidence</option><option value="control">Control-based</option><option value="estimate">Photo estimates</option><option value="review">To investigate</option></select>
+</div>
+<div id="record"></div><div id="results"><strong id="siteCount"></strong><button id="resetSites">Reset</button><a href="survey/Seattle-1878.geojson" download>GeoJSON ↓</a></div>
+<div id="entries"></div></section>
+<section id="routePanel"><p>Choose a stop or a blue photo marker. Purple follows the Denny Hill walk, green follows Cherry, and gold follows the Pike boardwalk. Red branches lead to the Lava Beds and the peninsula. Blue runs out to the wharf. Choose 1888 for the hill. Turn on 66 ft rights-of-way to see both property lines.</p>
+<div class="places" aria-label="Explore the neighborhood"><button data-place="wharf">Yesler’s Wharf</button><button data-place="denny">Denny Hill ↓</button><button data-place="union">Union Street</button><button data-place="cottages">Cottage yards</button><button data-place="gardens">University slope</button><button data-place="lowersecond">Second below Union</button><button data-place="rainier">Mount Rainier</button><button data-place="sound">Elliott Bay</button><button data-place="summit">Denny Hill ↑</button><button data-place="boards">Pike boardwalk</button><button data-place="savery">Savery residence</button><button data-place="pike">Pike cottage</button><button data-place="gable">Pike &amp; Third</button><button data-place="cherry">Cherry uphill</button><button data-place="downhill">Cherry downhill</button><button data-place="millrow">Mill Street shops</button><button data-place="millwest">West gable</button><button data-place="westmill">Mill Street west</button><button data-place="millcorner">Corner awning</button><button data-place="pioneer">Occidental Hotel</button><button data-place="corner">Mill &amp; Commercial</button><button data-place="lava">Lava Beds</button><button data-place="millgable">South Second at Mill</button><button data-place="smithy">Blacksmith shop</button><button data-place="whitehouse">South Second gables</button><button data-place="commercial">Commercial Street</button><button data-place="arcade">East boardwalk</button><button data-place="bank">Horton bank</button><button data-place="newengland">New England House</button><button data-place="brunswick">Brunswick Hotel</button><button data-place="arlington">Arlington House</button><button data-place="sfhotel">San Francisco Hotel</button><button data-place="peninsula">Jackson landing</button><button data-place="jackson">Jackson Street</button><button data-place="mainroofs">Main Street roofs</button><button data-place="stable">Plummer stable?</button><button data-place="stablefront">Wagon entrance</button><button data-place="soap">Soap factory</button><button data-place="soapmain">Factory from Main</button><button data-place="oldhouse">Old dwelling</button><button data-place="plummer">Plummer home</button><button data-place="plummerwalk">Occidental grove</button><button data-place="yards">South yards</button><button data-place="beach">Tidal beach</button><button data-place="king">King Street</button><button data-place="depot">Freight depot</button><button data-place="works">Sash &amp; door works</button><button data-place="rail">Coal trestle</button><button data-place="coal">Outer coal wharf</button><button data-place="felker">Felker House</button><button data-place="veranda">Felker veranda</button><button data-place="felkerwest">West gable by the bay</button></div><div id="stops"></div>
+<div class="toggles"><label><input id="routeOn" type="checkbox" checked> Walk &amp; photos</label><label><input id="streetsOn" type="checkbox"> 66 ft rights-of-way</label><label><input id="lotsOn" type="checkbox"> Models</label></div>
+<p id="status"></p><button id="live">Show live tile map</button>
+<p class="small">Viewfinder’s Sanborn maps postdate the walk. Switching maps keeps the 1878 models in place. <a target="_blank" rel="noopener" href="https://spl.contentdm.oclc.org/digital/collection/p16118coll2/id/77">Harris map, 1875</a></p></section></div></div></dialog>
+<dialog id="notes"><button class="close" aria-label="Close">×</button>
+<div class="eyebrow">Viewfinder &nbsp; / &nbsp; Field notes</div><h2>Seattle at dusk</h2>
+<p>Follow the purple route from Denny Hill to the Territorial University. The main walk continues past the Horton home, down Front Street through Pioneer Place to the steam mill on Elliott Bay.</p>
+<p>Look south from Denny Hill for Mount Rainier, or west from the end of Yesler’s wharf for the Olympics. In photograph U, Mount Rainier was hand-drawn onto the negative. The real summit falls beyond the right edge of U’s frame. Switch to W or Z to see where it falls in the model.</p>
+<p>Regional relief uses <a target="_blank" rel="noopener" href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> from USGS, NOAA and Canadian sources. The waterfront before filling, forests and weather are estimates. Clouds use <a target="_blank" rel="noopener" href="https://polyhaven.com/a/belfast_sunset_puresky">Belfast Sunset</a> by Dimitrios Savva, Jarod Guest and Greg Zaal. <a href="distance/credits.txt" target="_blank" rel="noopener">Terrain and sky credits</a></p>
+<p>North of campus, explore <a href="?place=union">Union Street</a> or the <a href="?place=cottages">cottage yards</a>. Compare the two gables in <a href="?place=cottages&amp;photo=Y&amp;mark=OBCWOPQPJVGLY&amp;split=1">photo Y</a>. The peaks are survey points. The street entrances, fence lines and depths of the sheds are estimates.</p>
+<p><a href="./fit.html">Fit buildings to photographs · Main and Jackson</a></p>
+<p><a href="./peninsula.html">Jackson to King · peninsula plan and photographs</a></p>
+<p><a href="./felker.html">Felker House · compare Peiser’s print with the model</a></p>
+<p><a href="./commercial.html">Commercial Street plan, building sources and grade</a></p>
+<p>The campus comes from the original Blender study. Viewfinder roof peaks, the schoolhouse, church spire, storefronts and mill stack guide the extension. Road grades, paths, trees, signs, lighting and most individual facades are interpretations. Viewfinder dates E and F to 1878. J–P cover Pioneer Place, Mill and Commercial. M and N fall within 1877–81. L and O bracket the walk in 1874 and 1880. P shows the earlier view from South Second. Under Details, compare the two gables in P and AV or switch off the earlier Mill frontage to see the later shops. Q and R look up Cherry Street. S and T show the hillside across the water. R, S and T date from 1880 or later. U shows the later Judkins panorama. V and W span the view from station 2874. X, Y and Z show the lower slope, Third and Second. AA looks back up the hill. AB looks out from the university cupola. Choose Details → Plummer grove to enlarge the eastern shore. AW and AX compare two locally fitted photographs of the Plummer home on Jackson. AC looks north across Yesler’s wharf. AD looks north from Washington Street. The schoolhouse openings are fitted to AB, AD, F, N and V. The paired entrances and yard grade are inferred. The pier follows a simplified trace of the 1884 Sanborn sheet. Cargo and the schooner are inferred. Other photographs have wider or open date ranges. B, H, V, X, AB and the enlarged school view in AD allow cutaways to reveal obstructed sightlines. See the source views of <a target="_blank" rel="noopener" href="https://viewfinder.bmander.com/api/blobs/17dd7ee6c00584f44e95a29dc2b1680fe8496f1a8edde96ebbe3321a8d1a30a8">Front Street</a> and <a target="_blank" rel="noopener" href="https://viewfinder.bmander.com/api/blobs/1274dd27f3b67e211888a716003e7a9593f46f05bb02300ceb33f4ebe23f0261">the mill</a>.</p>
+<p><a href="./survey/houses/">Compare the houses along the Denny Hill walk</a></p>
+<p>Street reservations extend 66 feet from fence to fence. The width of wagon wear and the lengths of the plank walks are estimates. Two of the four downtown lamp posts are located by photographs.</p>
+<h3>Walking</h3>
+<p>Click or tap a building to read its research, sources and field notes. Choose Points &amp; photos to see its control points. Select a point on the building or in the list to see which photographs recorded it. Choose a photograph to compare the measured location with the model. Walk returns to your selection. Tap elsewhere or press Escape to dismiss it.</p>
+<p>Double-click visible ground to hop there and pause the guided walk. Resume retraces each hop. Press Home to face the route again while on it. Drag the scene to pan. Scroll up to zoom in or down to widen the view. Press 0 or click the zoom level to reset the lens without moving. Use WASD, arrow keys or the touch stick to leave the guided walk. Hold Shift to run. Drag the timeline to jump. The route map also has three starting points around Pioneer Place and walks in either direction along Cherry Street and between Denny Hill and campus.</p>
+<p>Space plays or pauses. M opens the Sanborn maps. P shows or hides camera funnels. Shift+P opens the photograph associated with the route. Click or tap a gold wireframe to move to the photographer’s position. Slide between model and photo, or open Details for landmarks and split view. Walk or Escape returns to your previous spot. T shows the local map and active tile count. C toggles the digital camera effect. H hides controls. R returns to the university.</p>
+<div class="opts"><button id="film">Camera effect on</button><button id="hide">Hide controls</button></div>
+<p class="small"><a href="https://viewfinder.bmander.com/" target="_blank" rel="noopener">Viewfinder project</a></p></dialog>
+</main><script src="viewer.js?v=weed1"></script></body></html>
