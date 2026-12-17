@@ -2200,6 +2200,92 @@ main.photo #activeFits{display:none}
 .reading .studyPhoto { max-height:200px }
 .reading .fieldText,.reading .studySummary { font-size:17px }
 .reading .studyFacts,.reading .fieldNote summary,.reading .studyLink { font-size:14px }
+
+/* Find all solved views covering one position on the walk. */
+#spotPhotos {padding:0 17px;font-size:13px}
+#spotPhotos svg, #spotReturn svg {color:var(--gold)}
+#spotList {
+  width:min(500px,94vw);max-width:94vw;padding:22px 0 0;
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 14px 65px #02051085;
+}
+#spotList:not([open]) {display:none}
+#spotPlace,#spotTitle,#spotSummary {margin:0 24px}
+#spotPlace {font-size:11px;letter-spacing:1.8px;padding-right:45px}
+#spotTitle {font-size:31px;margin-top:8px;margin-right:62px}
+#spotSummary {font-size:13px;line-height:1.5;margin-top:8px;margin-bottom:17px;color:#c1ced6}
+#spotRows {overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#65717c transparent}
+#spotRows h3 {
+  font:11px ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;margin:0;
+  background:#1c2b38;color:#c1d6e1;padding:10px 24px;
+}
+.spotRow {
+  display:grid;grid-template-columns:104px 1fr 18px;gap:16px;
+  width:100%;padding:12px 22px;text-align:left;border:none;
+  border-top:1px solid #ffffff18;border-radius:0;background:none;
+}
+.spotRow[aria-current] {background:#48392b}
+.spotRow:focus-visible {outline-offset:-3px}
+.spotThumb {display:grid;place-items:center;background:#080e15;aspect-ratio:100/66;border-radius:6px;overflow:hidden}
+.spotThumb span {display:block;position:relative}
+.spotThumb img {display:block;width:100%;height:100%;position:absolute;inset:0}
+.spotThumb i,#walkPin::before {
+  position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:var(--gold);
+  width:7px;height:7px;box-shadow:0 0 0 1.5px #181816,0 0 0 2.5px #ffe6b7;
+}
+.spotCaption {display:grid;gap:4px;font:19px/1.17 display,Georgia}
+.spotCaption small {display:flex;align-items:center;gap:8px;font:12px ui,sans-serif;color:#bfcbd4}
+.spotCaption b {color:var(--gold);font-weight:400}
+.spotArrow {color:var(--gold);font:20px ui,sans-serif}
+.returnTools {display:flex;gap:7px;align-items:center;justify-self:start}
+#spotReturn {padding:0 12px;gap:6px;min-height:42px}
+#spotReturn svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
+#walkPin {position:absolute;width:1px;height:1px;pointer-events:none;color:var(--gold);filter:drop-shadow(0 1px 3px #0009)}
+#walkPin::before {content:"";left:0;top:0;width:9px;height:9px;box-shadow:0 0 0 3px #131d25,0 0 0 5px var(--gold)}
+#walkPin::after {content:"";position:absolute;bottom:8px;left:-1px;width:2px;height:17px;background:currentColor}
+#walkPin span {
+  position:absolute;bottom:24px;transform:translateX(var(--offset));border:1px solid currentColor;
+  background:#111e2bf5;border-radius:6px;padding:5px 9px;white-space:nowrap;font:12px ui,sans-serif;
+}
+#walkPin.below::after {bottom:auto;top:8px}
+#walkPin.below span {bottom:auto;top:24px}
+header h1 {max-width:calc(93.4vw - 620px)}
+@media(max-width:1100px){
+  header h1 {max-width:calc(93.4vw - 410px)}
+  #photos span,#map span {display:none}
+  #photos,#map {padding:0}
+}
+@media(max-width:900px){
+  #spotPhotos span,#spotReturn span {display:none}
+  #spotPhotos {padding:0}
+  #spotReturn {min-height:38px;min-width:38px;padding:0}
+  header h1 {max-width:52vw}
+}
+@media(max-width:620px) {
+  .returnTools {flex-direction:column;gap:3px;align-items:start}
+  #spotReturn {width:100%;min-height:32px}
+  #spotList {padding-top:18px}
+  #spotPlace,#spotTitle,#spotSummary {margin-left:16px}
+  #spotTitle {font-size:26px}
+  #spotRows h3 {padding:9px 16px}
+  .spotRow {grid-template-columns:25% 1fr 14px;gap:11px;padding:11px 16px}
+  .spotCaption {font-size:17px}
+  .spotCaption small {font-size:11px;gap:6px;flex-wrap:wrap}
+}
+@media(max-width:510px){
+  header h1 {margin-top:30px;max-width:89vw}
+}
+@media(max-width:390px){
+  header h1 {margin-top:41px}
+  header .eyebrow svg {display:none}
+  header .eyebrow {font-size:9px;letter-spacing:1px}
+}
+@media(max-height:540px){
+  .returnTools {flex-direction:row;align-items:center}
+  #spotReturn {width:36px}
+  #spotSummary {margin:4px 17px 10px;font-size:12px}
+  #spotTitle {margin-top:2px;font-size:24px}
+}
 </style></head>
 <body>
 <main><canvas id="world" aria-label="Walk through Seattle in 1878"></canvas>
@@ -2211,6 +2297,7 @@ main.photo #activeFits{display:none}
 <header><div class="eyebrow"><svg viewBox="0 0 30 22" width="28" height="22"><path d="M1 21V1H29V21Z M1 16L9 7 18 17 M14 12L19 6 29 17"/><circle cx="14" cy="5" r="1"/></svg> Seattle <b>·</b> 1878</div>
 <h1>Territorial University</h1><button id="walkZoom" hidden title="Reset zoom (0)" aria-label="Reset walking zoom"></button></header>
 <nav>
+<button id="spotPhotos" aria-haspopup="dialog" aria-controls="spotList" aria-label="Photos of this spot" title="Photos of this spot" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>Photos of this spot</span></button>
 <button id="photos" title="Hide photograph funnels (P)" aria-pressed="true" aria-label="Show photograph funnels"><svg viewBox="0 0 24 24"><path d="M2 6H7L9 3H15L17 6H22V20H2Z"/><circle cx="12" cy="13" r="4.4"/></svg><span>Photo funnels</span></button>
 <button id="map" title="Route map (M)" aria-label="Route map"><svg viewBox="0 0 24 24"><path d="M2 5L9 2 16 5 22 2V19L16 22 9 19 2 22Z M9 2V19 M16 5V22"/></svg><span>Route map</span></button>
 <button id="about" title="Field notes and controls" aria-label="Field notes and controls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11V17 M12 7V8"/></svg></button>
@@ -2230,11 +2317,11 @@ main.photo #activeFits{display:none}
 </div>
 <div id="loading">Preparing the grounds…</div>
 <button id="show" hidden>Show controls</button>
-<div id="alignment" hidden><img id="original" hidden decoding="async" draggable="false"><div id="roofGuide" hidden><span>North gable</span><span>Long roof</span></div><div id="stackGuide" hidden><span>Projected chimney · estimate</span></div><div id="groveSpan" hidden><span>Plummer home · estimated</span></div><div id="pins" hidden></div><div id="rule" hidden></div></div>
+<div id="alignment" hidden><img id="original" hidden decoding="async" draggable="false"><div id="roofGuide" hidden><span>North gable</span><span>Long roof</span></div><div id="stackGuide" hidden><span>Projected chimney · estimate</span></div><div id="groveSpan" hidden><span>Plummer home · estimated</span></div><div id="pins" hidden></div><div id="rule" hidden></div><div id="walkPin" hidden><span>You are here</span></div></div>
 <section id="survey" hidden>
 <div id="viewport"></div>
 <div class="photoBar">
-<button id="exit" aria-label="Return to walk" title="Return to walk (Esc)"><svg viewBox="0 0 22 22"><path d="M19 11H3m7-7-7 7 7 7"/></svg>Walk</button>
+<div class="returnTools"><button id="exit" aria-label="Return to walk" title="Return to walk (Esc)"><svg viewBox="0 0 22 22"><path d="M19 11H3m7-7-7 7 7 7"/></svg>Walk</button><button id="spotReturn" hidden aria-haspopup="dialog" aria-controls="spotList" title="Photos of this spot" aria-label="Photos of this spot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>Photos</span></button></div>
 <div class="photoTitle"><small id="pn"></small><h2 id="pname"></h2></div>
 <div class="photoTools"><a id="fitPhoto" hidden>Fit building</a><button id="inspect" aria-expanded="false" aria-controls="detailPanel">Details</button></div>
 </div>
@@ -2253,6 +2340,13 @@ main.photo #activeFits{display:none}
 <p class="scaleNote">Control errors use a 900 px image width. Zoom and drag to compare details.</p><div id="coords"></div><div id="lens"></div>
 <a id="station" target="_blank" rel="noopener">Open Viewfinder station</a>
 <h3>All photographs</h3><div id="shots"></div></aside></section>
+<dialog id="spotList" aria-labelledby="spotTitle" aria-describedby="spotSummary">
+<button class="close" aria-label="Close photos of this spot">×</button>
+<div class="eyebrow" id="spotPlace"></div>
+<h2 id="spotTitle">Photos of this spot</h2>
+<p id="spotSummary"></p>
+<div id="spotRows"></div>
+</dialog>
 <dialog id="atlas">
 <button class="close" aria-label="Close">×</button>
 <div class="eyebrow">Seattle &nbsp; / &nbsp; 1878</div><h2 id="atlasTitle">Seattle on foot</h2>
@@ -2293,10 +2387,11 @@ main.photo #activeFits{display:none}
 <p><a href="./survey/houses/">Compare the houses along the Denny Hill walk</a></p>
 <p>Street reservations extend 66 feet from fence to fence. The width of wagon wear and the lengths of the plank walks are estimates. Two of the four downtown lamp posts are located by photographs.</p>
 <h3>Walking</h3>
+<p>Choose Photos of this spot to see which photographs include your position. Select one to fly to its camera. The gold pin marks your position on the ground. Use Photos to switch views or Walk to return.</p>
 <p>Copy the address bar to share your location, viewing direction and zoom. The link opens with the walk paused.</p>
 <p>Click or tap a building to read its research, sources and field notes. Choose Points &amp; photos to see its control points. Select a point on the building or in the list to see which photographs recorded it. Choose a photograph to compare the measured location with the model. Walk returns to your selection. Tap elsewhere or press Escape to dismiss it.</p>
 <p>Double-click visible ground to hop there and pause the guided walk. Resume retraces each hop. Press Home to face the route again while on it. Drag the scene to pan. Scroll up to zoom in or down to widen the view. Press 0 or click the zoom level to reset the lens without moving. Use WASD, arrow keys or the touch stick to leave the guided walk. Hold Shift to run. Drag the timeline to jump. The route map also has three starting points around Pioneer Place and walks in either direction along Cherry Street and between Denny Hill and campus.</p>
 <p>Space plays or pauses. M opens the Sanborn maps. P shows or hides camera funnels. Shift+P opens the photograph associated with the route. Click or tap a gold wireframe to move to the photographer’s position. Slide between model and photo, or open Details for landmarks and split view. Walk or Escape returns to your previous spot. T shows the local map and active tile count. C toggles the digital camera effect. H hides controls. R returns to the university.</p>
 <div class="opts"><button id="film">Camera effect on</button><button id="hide">Hide controls</button></div>
 <p class="small"><a href="https://viewfinder.bmander.com/" target="_blank" rel="noopener">Viewfinder project</a></p></dialog>
-</main><script src="viewer.js?v=seneca1"></script></body></html>
+</main><script src="viewer.js?v=spot1"></script></body></html>
