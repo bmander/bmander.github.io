@@ -39,7 +39,7 @@
     "district": "First Hill",
     "stage": "control",
     "control_ids": "ZW57I7YGJU7ZG H4ZGMOEREVZZG HXFRDAYYDIWKU",
-    "views": "F M N O V X Y AB AD AI AJ AL AM",
+    "views": "F M N O V X Y AB AD AI AJ AL AM BA",
     "notes": "",
     "source": ""
    }
@@ -82,7 +82,7 @@
     "district": "First Hill",
     "stage": "control",
     "control_ids": "HUZXFILVDPAAW",
-    "views": "F G W Z AB AC AR AV",
+    "views": "F G W Z AB AC AR AV AZ BA",
     "notes": "Spire 336. F and AR constrain the belfry, eaves and two dormers per side. AC checks the south roof. The doorway, lower sash and hillside cut are inferred. See R251 for the earlier west peak.",
     "source": ""
    }
@@ -283,7 +283,7 @@
     "district": "Front Street",
     "stage": "control",
     "control_ids": "VGKHAGE7DJK3G",
-    "views": "F AV",
+    "views": "F AV AZ",
     "notes": "",
     "source": ""
    }
@@ -350,7 +350,7 @@
     "district": "First Hill",
     "stage": "control",
     "control_ids": "S27RKCBLGIAGQ",
-    "views": "F AB",
+    "views": "F AB BA",
     "notes": "Point 249 fixes the tall roof. F shows the downhill gable, four openings and a recessed porch. The low north roof is interpreted as an open shed. Its posts, the porch joinery, door and steps are estimated.",
     "source": ""
    }
@@ -393,7 +393,7 @@
     "district": "Front Street",
     "stage": "control",
     "control_ids": "MXSL6UPWZEA6W",
-    "views": "F G AB",
+    "views": "F G AB AZ BA",
     "notes": "",
     "source": ""
    }
@@ -436,7 +436,7 @@
     "district": "First Hill",
     "stage": "control",
     "control_ids": "QPFAPGYIY5PSC",
-    "views": "F AB AL",
+    "views": "F AB AL BA",
     "notes": "",
     "source": ""
    }
@@ -479,7 +479,7 @@
     "district": "First Hill",
     "stage": "control",
     "control_ids": "HMNLM45S6BSNY",
-    "views": "F S AV",
+    "views": "F S AV AZ",
     "notes": "",
     "source": ""
    }
@@ -608,7 +608,7 @@
     "district": "First Hill",
     "stage": "control",
     "control_ids": "UWTQNUPEIKKIS",
-    "views": "F S AH AJ AL",
+    "views": "F S AH AJ AL AZ",
     "notes": "",
     "source": ""
    }
@@ -737,7 +737,7 @@
     "district": "Front Street",
     "stage": "control",
     "control_ids": "MS6NEIZZDPNHY",
-    "views": "G AC AY",
+    "views": "G AC AY BA",
     "notes": "",
     "source": ""
    }
@@ -780,7 +780,7 @@
     "district": "Waterfront",
     "stage": "control",
     "control_ids": "TFOIDYVQBR5TI 74R3ALLTQUKE2 DGJ5Z7W2NML2G A4H3UIF5FJETA",
-    "views": "A C F G H AC",
+    "views": "A C F G H AC BA",
     "notes": "Viewfinder’s old dockhouse. Points 329 and 330 follow the ridge. Points 253 and 254 trace the southwest corner from the low landing to the eave. The rail hides the threshold in A. The stair runs, door panels, colours and piles are estimates.",
     "source": "https://cdm16118.contentdm.oclc.org/digital/collection/p15015coll4/id/1461"
    }
@@ -1095,24 +1095,24 @@
      [
       [
        [
-        -122.33563988,
-        47.60424371
+        -122.33565303,
+        47.60425566
        ],
        [
-        -122.33552772,
-        47.60429204
+        -122.3355654,
+        47.60429342
        ],
        [
-        -122.33558917,
-        47.60435728
+        -122.33560325,
+        47.6043336
        ],
        [
-        -122.33570134,
-        47.60430895
+        -122.33569088,
+        47.60429584
        ],
        [
-        -122.33563988,
-        47.60424371
+        -122.33565303,
+        47.60425566
        ]
       ]
      ]
@@ -1120,13 +1120,13 @@
    },
    "properties": {
     "id": "S072",
-    "name": "A. A. Denny home",
+    "name": "A. A. Denny home (attributed)",
     "district": "Front Street",
     "stage": "control",
     "control_ids": "EEKLKCCDJMEKS",
-    "views": "F AV",
-    "notes": "",
-    "source": ""
+    "views": "F AV AZ BA",
+    "notes": "Point 179 fixes the west peak. AZ shows the long wall and chimney before grading. BA shows two sash windows and a pale opening to their left. The single door and steps there are inferred. The dark shape in F overlaps the rail and may be in the foreground. The Denny family occupied this site earlier. The occupant in 1878 is unknown.",
+    "source": "https://cdm16118.contentdm.oclc.org/digital/collection/p15015coll4/id/2547"
    }
   },
   {
@@ -4436,24 +4436,144 @@
      [
       [
        [
-        -122.3387354,
-        47.60767244
+        -122.3386531,
+        47.60762233
        ],
        [
-        -122.33861512,
-        47.60760854
+        -122.33855255,
+        47.60766565
        ],
        [
-        -122.33852932,
-        47.60768242
+        -122.33858969,
+        47.60770507
        ],
        [
-        -122.33864959,
-        47.60774631
+        -122.33869024,
+        47.60766175
        ],
        [
-        -122.3387354,
-        47.60767244
+        -122.3386531,
+        47.60762233
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -122.33858497,
+        47.60758683
+       ],
+       [
+        -122.33852664,
+        47.60761196
+       ],
+       [
+        -122.3385701,
+        47.60765809
+       ],
+       [
+        -122.33862843,
+        47.60763296
+       ],
+       [
+        -122.33858497,
+        47.60758683
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -122.33855254,
+        47.60766564
+       ],
+       [
+        -122.33845316,
+        47.60770846
+       ],
+       [
+        -122.3384878,
+        47.60774524
+       ],
+       [
+        -122.33858719,
+        47.60770242
+       ],
+       [
+        -122.33855254,
+        47.60766564
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -122.33853379,
+        47.60761954
+       ],
+       [
+        -122.33845505,
+        47.60765347
+       ],
+       [
+        -122.33849135,
+        47.607692
+       ],
+       [
+        -122.33857009,
+        47.60765808
+       ],
+       [
+        -122.33853379,
+        47.60761954
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -122.33867284,
+        47.60762905
+       ],
+       [
+        -122.33866331,
+        47.60763316
+       ],
+       [
+        -122.33868003,
+        47.60765091
+       ],
+       [
+        -122.33868957,
+        47.60764681
+       ],
+       [
+        -122.33867284,
+        47.60762905
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -122.33856286,
+        47.60758729
+       ],
+       [
+        -122.33853661,
+        47.6075986
+       ],
+       [
+        -122.33854268,
+        47.60760504
+       ],
+       [
+        -122.33856893,
+        47.60759374
+       ],
+       [
+        -122.33856286,
+        47.60758729
        ]
       ]
      ]
@@ -4461,13 +4581,13 @@
    },
    "properties": {
     "id": "S260",
-    "name": "A. A. Denny · measured ridge",
-    "district": "Pike valley",
+    "name": "A. A. Denny residence",
+    "district": "Front & Union",
     "stage": "control",
     "control_ids": "XLDBSBDSR6FD4 LAVENWUTPS2VK",
     "views": "G W Z AR AY",
-    "notes": "",
-    "source": ""
+    "notes": "313 anchors the front gable. We use the image marks for 312 with the block alignment from the Sanborn plans. The fitted east peak is 3.5 m south of the Viewfinder point. The porch, projecting bays and cut trim follow two close views. The exact date of the ornament, rear rooms and garden grade remain uncertain.",
+    "source": "https://digitalcollections.lib.washington.edu/digital/collection/peiser/id/109"
    }
   },
   {
@@ -4680,7 +4800,7 @@
     "district": "Union & University",
     "stage": "control",
     "control_ids": "K3YNVTQPGWXUU",
-    "views": "X",
+    "views": "X AZ BA",
     "notes": "",
     "source": ""
    }
@@ -6778,7 +6898,7 @@
     "district": "Campus",
     "stage": "control",
     "control_ids": "NSDH6QBXL33S2 JU53PAB6RJ7GS",
-    "views": "F M N O P U V X Y AD AH AI AJ AL AM AV",
+    "views": "F M N O P U V X Y AD AH AI AJ AL AM AV AZ BA",
     "notes": "",
     "source": ""
    }
@@ -6993,7 +7113,7 @@
     "district": "Campus",
     "stage": "control",
     "control_ids": "YVRQ5PFB7M3JC",
-    "views": "X Y AD",
+    "views": "X Y AD BA",
     "notes": "",
     "source": ""
    }
@@ -7036,7 +7156,7 @@
     "district": "Campus",
     "stage": "control",
     "control_ids": "CBVZM7DFAPX4O",
-    "views": "F U AD",
+    "views": "F U AD BA",
     "notes": "",
     "source": ""
    }
@@ -7633,7 +7753,7 @@
     "district": "Front Street",
     "stage": "review",
     "control_ids": "7YWYY4A3QDORA",
-    "views": "AV",
+    "views": "AV AZ BA",
     "notes": "Last clear early evidence in 1871. Check the 1878 frontage.",
     "source": "https://viewfinder.bmander.com/world?sta=KVYDAA6SNN3TQ&focus=FFP6G274WRNXG"
    }
@@ -7718,7 +7838,7 @@
     "district": "First Hill",
     "stage": "review",
     "control_ids": "NXYHEFDXIQ5J4",
-    "views": "AV",
+    "views": "AV AZ BA",
     "notes": "Possible earlier phase of S001. The west peak in AV is within a metre of the fitted ridge end, but the early exposure does not establish that the later tower was present.",
     "source": "https://viewfinder.bmander.com/world?sta=KVYDAA6SNN3TQ&focus=FFP6G274WRNXG"
    }

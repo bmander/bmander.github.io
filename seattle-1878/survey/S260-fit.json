@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "id": "S260",
+  "base": [
+    9.6046,
+    5.1972,
+    4.3824000000000005,
+    3.6775
+  ],
+  "params": [
+    0,
+    0,
+    0,
+    -0.7943851783013134,
+    9.573167087238328,
+    5.184553467039462,
+    4.359861582623562,
+    3.6568408666913363
+  ],
+  "locked": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "checks": [
+    "Z",
+    "G",
+    "AY"
+  ],
+  "normalize": true,
+  "obs": {
+    "AR": {
+      "NW eave": [
+        1319,
+        759,
+        true
+      ],
+      "NE eave": [
+        1129,
+        761,
+        true
+      ],
+      "North sash": [
+        1192,
+        812,
+        true
+      ],
+      "Main stack": [
+        1220,
+        669,
+        true
+      ],
+      "West foot": [
+        1308,
+        845,
+        true
+      ],
+      "Kitchen eave": [
+        960,
+        792,
+        true
+      ],
+      "Kitchen stack": [
+        1030,
+        744,
+        true
+      ],
+      "Kitchen sash 1": [
+        1093,
+        811,
+        true
+      ],
+      "Kitchen sash 2": [
+        1014,
+        814,
+        true
+      ],
+      "West peak": [
+        1312.112,
+        687.535,
+        true
+      ],
+      "East peak": [
+        1126.612,
+        685.554,
+        true
+      ]
+    },
+    "W": {
+      "NW eave": [
+        1064,
+        656,
+        true
+      ],
+      "NE eave": [
+        905,
+        659,
+        true
+      ],
+      "North sash": [
+        960,
+        704,
+        true
+      ],
+      "Main stack": [
+        978,
+        568,
+        true
+      ],
+      "Kitchen eave": [
+        760,
+        688,
+        true
+      ],
+      "Kitchen stack": [
+        805,
+        647,
+        true
+      ],
+      "Kitchen sash 1": [
+        892,
+        706,
+        true
+      ],
+      "Kitchen sash 2": [
+        812,
+        711,
+        true
+      ],
+      "East peak": [
+        904.737,
+        597.149,
+        true
+      ],
+      "West peak": [
+        1056.269,
+        592.554,
+        true
+      ]
+    },
+    "Z": {
+      "East peak": [
+        590.887,
+        549.707,
+        true
+      ],
+      "West peak": [
+        626.965,
+        546.964,
+        true
+      ]
+    },
+    "G": {
+      "West peak": [
+        175.914,
+        375.712,
+        true
+      ]
+    },
+    "AY": {
+      "West peak": [
+        288.021,
+        222.899,
+        true
+      ]
+    }
+  }
+}
