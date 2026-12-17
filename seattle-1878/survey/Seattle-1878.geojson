@@ -794,24 +794,24 @@
      [
       [
        [
-        -122.33634558,
-        47.60446173
+        -122.33633768,
+        47.60446054
        ],
        [
-        -122.33624127,
-        47.60450667
+        -122.33620353,
+        47.60451834
        ],
        [
-        -122.33630558,
-        47.60457494
+        -122.33626842,
+        47.60458722
        ],
        [
-        -122.33640989,
-        47.60453
+        -122.33640257,
+        47.60452942
        ],
        [
-        -122.33634558,
-        47.60446173
+        -122.33633768,
+        47.60446054
        ]
       ]
      ]
@@ -819,13 +819,13 @@
    },
    "properties": {
     "id": "S064",
-    "name": "New dockhouse",
+    "name": "S. Baxter & Co. · YMCA and library",
     "district": "Waterfront",
     "stage": "control",
     "control_ids": "PECNDOL6ZQIZ4",
     "views": "A C F G H AC",
-    "notes": "",
-    "source": ""
+    "notes": "Point 319 locates the turned finial in six photographs. F shows twelve south windows and a west gable. A and G show the gallery rail, canopy and hanging sign. The lettering, shop doors, north windows and exact stair run are estimates.",
+    "source": "https://cdm16118.contentdm.oclc.org/digital/collection/p15015coll4/id/1414"
    }
   },
   {

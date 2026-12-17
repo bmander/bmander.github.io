@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "id": "S064",
+  "base": [
+    11.96,
+    9.08,
+    6.960000000000001,
+    3.23
+  ],
+  "params": [
+    0,
+    0,
+    0,
+    0.12306635130173176,
+    11.95436635066876,
+    9.050159375198247,
+    6.961938219575804,
+    3.235777270810629
+  ],
+  "locked": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "checks": [
+    "AC",
+    "C",
+    "H"
+  ],
+  "normalize": true,
+  "obs": {
+    "F": {
+      "SW eave": [
+        101,
+        457,
+        true
+      ],
+      "SE eave": [
+        177,
+        457,
+        true
+      ],
+      "West ridge": [
+        69,
+        428,
+        true
+      ],
+      "East ridge": [
+        146,
+        429,
+        true
+      ],
+      "SW sill": [
+        102,
+        582,
+        true
+      ],
+      "SE sill": [
+        180,
+        581,
+        true
+      ],
+      "Chimney": [
+        136,
+        438,
+        true
+      ],
+      "Gallery deck": [
+        199,
+        490,
+        true
+      ],
+      "False front": [
+        177,
+        426,
+        true
+      ],
+      "West sash 1": [
+        50,
+        472,
+        true
+      ],
+      "West sash 2": [
+        67,
+        472,
+        true
+      ],
+      "Bay 1.1": [
+        114.5,
+        471.5,
+        true
+      ],
+      "Bay 2.1": [
+        130,
+        471.5,
+        true
+      ],
+      "Bay 3.1": [
+        146,
+        471.5,
+        true
+      ],
+      "Bay 4.1": [
+        164,
+        471.5,
+        true
+      ],
+      "Bay 1.2": [
+        114.5,
+        503,
+        true
+      ],
+      "Bay 2.2": [
+        130,
+        503,
+        true
+      ],
+      "Bay 3.2": [
+        146,
+        503,
+        true
+      ],
+      "Bay 4.2": [
+        164,
+        503,
+        true
+      ],
+      "Bay 1.3": [
+        114.5,
+        533,
+        true
+      ],
+      "Bay 2.3": [
+        130,
+        533,
+        true
+      ],
+      "Bay 3.3": [
+        146,
+        533,
+        true
+      ],
+      "Bay 4.3": [
+        164,
+        533,
+        true
+      ],
+      "Finial": [
+        198.112,
+        456.506,
+        true
+      ]
+    },
+    "G": {
+      "False front": [
+        43,
+        420,
+        true
+      ],
+      "SE eave": [
+        42,
+        476,
+        true
+      ],
+      "Canopy": [
+        100,
+        480,
+        true
+      ],
+      "Gallery deck": [
+        100,
+        532,
+        true
+      ],
+      "Gallery return": [
+        42,
+        529,
+        true
+      ],
+      "Sign base": [
+        100,
+        548,
+        true
+      ],
+      "Bay 4.1": [
+        15,
+        500,
+        true
+      ],
+      "Finial": [
+        100.071,
+        472.008,
+        true
+      ]
+    },
+    "A": {
+      "Canopy": [
+        1466,
+        317,
+        true
+      ],
+      "Gallery deck": [
+        1447,
+        590,
+        true
+      ],
+      "Gallery rail": [
+        1452,
+        526,
+        true
+      ],
+      "Post collar": [
+        1463,
+        348,
+        true
+      ],
+      "Finial": [
+        1467.698,
+        290.212,
+        true
+      ]
+    },
+    "H": {
+      "SE eave": [
+        1195,
+        819,
+        true
+      ],
+      "Gallery deck": [
+        1245,
+        859,
+        true
+      ],
+      "Bay 4.1": [
+        1169,
+        836,
+        true
+      ],
+      "Finial": [
+        1243.624,
+        811.924,
+        true
+      ]
+    },
+    "C": {
+      "SE eave": [
+        245,
+        323,
+        true
+      ],
+      "Gallery deck": [
+        260,
+        336,
+        true
+      ],
+      "Bay 4.1": [
+        236,
+        328,
+        true
+      ],
+      "Finial": [
+        259.294,
+        322.735,
+        true
+      ]
+    },
+    "AC": {
+      "SW eave": [
+        1383,
+        477,
+        true
+      ],
+      "SE eave": [
+        1429,
+        477,
+        true
+      ],
+      "West ridge": [
+        1376,
+        463,
+        true
+      ],
+      "East ridge": [
+        1420,
+        463,
+        true
+      ],
+      "SW sill": [
+        1382,
+        530,
+        true
+      ],
+      "SE sill": [
+        1428,
+        530,
+        true
+      ],
+      "Finial": [
+        1441.446,
+        475.349,
+        true
+      ]
+    }
+  }
+}
