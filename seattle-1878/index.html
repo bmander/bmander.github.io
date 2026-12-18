@@ -2255,6 +2255,24 @@ header h1 {max-width:calc(93.4vw - 620px)}
   #spotSummary {margin:4px 17px 10px;font-size:12px}
   #spotTitle {margin-top:2px;font-size:24px}
 }
+
+/* The speaker is independent of the guided walk. */
+#sound {color:var(--gold);border-color:#ffd69754;background:transparent}
+#sound:hover {background:#ffffff16}
+#sound[aria-pressed=true] {background:var(--gold);color:#211b14}
+#sound[aria-pressed=true] .quiet,#sound[aria-pressed=false] .audible {display:none}
+#sound[aria-busy] svg {opacity:.45}
+#soundStatus {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.soundLevel {display:flex;align-items:center;gap:16px;color:var(--gold)}
+#loudness {max-width:55%;flex:1;min-width:0;height:32px;accent-color:var(--gold)}
+@media(max-width:710px) {
+  #bar {grid-template-columns:1fr auto auto auto;column-gap:6px}
+  #go {min-width:0;padding:0 8px;gap:6px}
+}
+@media(max-width:365px) {
+  #bar {padding-inline:8px;column-gap:3px}
+  #go {font-size:12px}
+}
 </style></head>
 <body>
 <main><canvas id="world" aria-label="Walk through Seattle in 1878"></canvas>
@@ -2280,6 +2298,8 @@ header h1 {max-width:calc(93.4vw - 620px)}
 <button id="speed" title="Cycle walking speed">1×</button>
 <div id="track"><div id="caption"><span>University</span><em id="remaining"></em><span>Yesler’s Mill</span></div>
 <div id="rail"><div id="fill"></div><div id="dots"></div><input id="seek" type="range" min="0" step=".1" value="0" aria-label="Position along walk"></div></div>
+<button id="sound" disabled aria-pressed="false" aria-label="Evening sounds" title="Hear Seattle at dusk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="quiet" d="m16 10 5 5m0-5-5 5"/><path class="audible" d="M15 8.5a5 5 0 0 1 0 7M18 5a9.5 9.5 0 0 1 0 14"/></svg></button>
+<span id="soundStatus" role="status"></span>
 <button id="reset" title="Back to university (R)" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5 17 M4 4V10H10"/></svg></button>
 </div></footer>
 </div>
@@ -2344,6 +2364,11 @@ header h1 {max-width:calc(93.4vw - 620px)}
 <dialog id="notes"><button class="close" aria-label="Close">×</button>
 <div class="eyebrow">Viewfinder &nbsp; / &nbsp; Field notes</div><h2>Seattle at dusk</h2>
 <p>Follow the purple route from Denny Hill to the Territorial University. The main walk continues past the Horton home, down Front Street through Pioneer Place to the steam mill on Elliott Bay.</p>
+<h3>Wednesday, May 1, 1878 · just after sunset</h3>
+<p>Tap the speaker beside Restart to listen. Headphones work best. Turn in place to follow the saw or listen for a robin behind you. Pausing the walk lets you listen from one spot.</p>
+<label class="soundLevel">Evening volume <input id="loudness" type="range" min="0" max="100" value="75"></label>
+<p id="millEstimate"></p>
+<p>This still evening is imagined. Modern Puget Sound recordings stand in for the spring birds. The mill running late, the piano practice and the timing of yard work are conjectures. <a href="sound/credits.txt" target="_blank" rel="noopener">Sound sources and acoustic estimates</a></p>
 <p>Look south from Denny Hill for Mount Rainier, or west from the end of Yesler’s wharf for the Olympics. In photograph U, Mount Rainier was hand-drawn onto the negative. The real summit falls beyond the right edge of U’s frame. Switch to W or Z to see where it falls in the model.</p>
 <p>Regional relief uses <a target="_blank" rel="noopener" href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> from USGS, NOAA and Canadian sources. The waterfront before filling, forests and weather are estimates. Clouds use <a target="_blank" rel="noopener" href="https://polyhaven.com/a/belfast_sunset_puresky">Belfast Sunset</a> by Dimitrios Savva, Jarod Guest and Greg Zaal. <a href="distance/credits.txt" target="_blank" rel="noopener">Terrain and sky credits</a></p>
 <p>North of campus, explore <a href="?place=union">Union Street</a> or the <a href="?place=cottages">cottage yards</a>. Compare the two gables in <a href="?place=cottages&amp;photo=Y&amp;mark=OBCWOPQPJVGLY&amp;split=1">photo Y</a>. The peaks are survey points. The street entrances, fence lines and depths of the sheds are estimates.</p>
@@ -2362,4 +2387,4 @@ header h1 {max-width:calc(93.4vw - 620px)}
 <p>Space plays or pauses. M opens the Sanborn maps. P shows or hides camera funnels. Shift+P opens the photograph associated with the route. Click or tap a gold wireframe to move to the photographer’s position. Slide between model and photo, or open Details for landmarks and split view. Walk or Escape returns to your previous spot. T shows the local map and active tile count. C toggles the digital camera effect. H hides controls. R returns to the university.</p>
 <div class="opts"><button id="film">Camera effect on</button><button id="hide">Hide controls</button></div>
 <p class="small"><a href="https://viewfinder.bmander.com/" target="_blank" rel="noopener">Viewfinder project</a></p></dialog>
-</main><script src="viewer.js?v=touch1"></script></body></html>
+</main><script src="viewer.js?v=steam2"></script></body></html>
