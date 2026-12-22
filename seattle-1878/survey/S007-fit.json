@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "id": "S007",
+  "base": [
+    10.2579,
+    5.186,
+    5.4331,
+    3.1251
+  ],
+  "params": [
+    0,
+    0,
+    0,
+    -1.1801864019186634,
+    9.91090292100126,
+    5.232457076831921,
+    5.336589795336471,
+    3.2344034129539487
+  ],
+  "locked": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "checks": [
+    "AB",
+    "AL"
+  ],
+  "normalize": true,
+  "obs": {
+    "F": {
+      "Left rake": [
+        951,
+        380,
+        true
+      ],
+      "Right rake": [
+        986,
+        380,
+        true
+      ],
+      "Far peak": [
+        1004,
+        360,
+        true
+      ],
+      "Peak": [
+        968.702,
+        359.249,
+        true
+      ]
+    },
+    "BA": {
+      "Left rake": [
+        1225,
+        221,
+        true
+      ],
+      "Right rake": [
+        1266,
+        220,
+        true
+      ],
+      "Far peak": [
+        1275,
+        198,
+        true
+      ],
+      "Attic": [
+        1246,
+        216,
+        true
+      ],
+      "Left foot": [
+        1230,
+        254,
+        true
+      ],
+      "Right foot": [
+        1265,
+        254,
+        true
+      ],
+      "Wing eave": [
+        1171,
+        237,
+        true
+      ],
+      "Wing foot": [
+        1173,
+        261,
+        true
+      ],
+      "Porch corner": [
+        1302,
+        224,
+        true
+      ],
+      "Peak": [
+        1245.081,
+        196.437,
+        true
+      ]
+    },
+    "AB": {
+      "Peak": [
+        1418.563,
+        602.767,
+        true
+      ]
+    },
+    "AL": {
+      "Peak": [
+        165.976,
+        495.246,
+        true
+      ]
+    }
+  }
+}

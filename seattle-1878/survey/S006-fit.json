@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "id": "S006",
+  "base": [
+    6.887,
+    8.4704,
+    3.2005000000000003,
+    3.3044
+  ],
+  "params": [
+    0,
+    0,
+    0,
+    0.6680282456482274,
+    7.2322085790474215,
+    8.173408616162604,
+    3.2423547333759495,
+    3.2533814760149724
+  ],
+  "locked": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "checks": [
+    "BA",
+    "AB"
+  ],
+  "normalize": true,
+  "obs": {
+    "F": {
+      "Far peak": [
+        801,
+        428,
+        true
+      ],
+      "Left rake": [
+        855,
+        455,
+        true
+      ],
+      "Right rake": [
+        883,
+        454,
+        true
+      ],
+      "Far left rake": [
+        789,
+        456,
+        true
+      ],
+      "Chimney": [
+        826,
+        420,
+        true
+      ],
+      "Attic": [
+        868,
+        444,
+        true
+      ],
+      "West near": [
+        836,
+        469,
+        true
+      ],
+      "West far": [
+        810,
+        469,
+        true
+      ],
+      "Peak": [
+        869.819,
+        425.512,
+        true
+      ]
+    },
+    "AZ": {
+      "Far peak": [
+        768,
+        323,
+        true
+      ],
+      "Left rake": [
+        806,
+        353,
+        true
+      ],
+      "Right rake": [
+        855,
+        352,
+        true
+      ],
+      "Far left rake": [
+        746,
+        354,
+        true
+      ],
+      "Attic": [
+        829,
+        337,
+        true
+      ],
+      "West near": [
+        789,
+        365,
+        true
+      ],
+      "West far": [
+        768,
+        366,
+        true
+      ],
+      "Far left foot": [
+        750,
+        386,
+        true
+      ],
+      "Peak": [
+        831.133,
+        319.278,
+        true
+      ]
+    },
+    "G": {
+      "Chimney": [
+        981,
+        401,
+        true
+      ],
+      "Attic": [
+        1020,
+        446,
+        true
+      ],
+      "Attic head": [
+        1020,
+        432,
+        true
+      ],
+      "Attic sill": [
+        1020,
+        460,
+        true
+      ],
+      "Peak": [
+        1021.573,
+        411.871,
+        true
+      ]
+    },
+    "BA": {
+      "Far peak": [
+        1089,
+        255,
+        true
+      ],
+      "Left rake": [
+        1135,
+        278,
+        true
+      ],
+      "Right rake": [
+        1160,
+        278,
+        true
+      ],
+      "Far left rake": [
+        1072,
+        280,
+        true
+      ],
+      "West near": [
+        1115,
+        290,
+        true
+      ],
+      "West far": [
+        1094,
+        291,
+        true
+      ],
+      "Far left foot": [
+        1077,
+        307,
+        true
+      ],
+      "Attic": [
+        1145,
+        267,
+        true
+      ],
+      "Peak": [
+        1146.307,
+        252.754,
+        true
+      ]
+    },
+    "AB": {
+      "Peak": [
+        1678.772,
+        668.418,
+        true
+      ]
+    }
+  }
+}
